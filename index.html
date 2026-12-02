@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Proof Visits — a real person checks it before you pay</title>
+  <meta name="description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --card: #fffdf9;
+      --ink: #1c1916;
+      --muted: #5c564e;
+      --line: #ddd6cc;
+      --accent: #1f4d3a;
+      --accent-hover: #16382b;
+      --sample: #8a3b12;
+      --sample-bg: #f8efe6;
+      --focus: #0b57d0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.55;
+      font-size: 1.05rem;
+    }
+    a { color: var(--accent); }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .wrap {
+      width: min(680px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+    header {
+      padding: 1.25rem 0 0;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-size: 1rem;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .hero { padding: 2.25rem 0 2.5rem; }
+    h1 {
+      font-size: clamp(1.8rem, 5.5vw, 2.45rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.85rem;
+    }
+    .sub {
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 0 0 1.4rem;
+      max-width: 38rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+      padding: 0.85rem 1.15rem;
+      border-radius: 8px;
+      border: 0;
+      font-size: 1.05rem;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-small {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.5rem 0.8rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .btn-small:hover { background: #e8f0eb; }
+    .fine {
+      margin: 0.75rem 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    section {
+      padding: 0 0 2.4rem;
+    }
+    h2 {
+      font-size: 1.3rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 1rem;
+    }
+    h3 {
+      font-size: 1.05rem;
+      margin: 0 0 0.35rem;
+    }
+    ol.steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+    ol.steps li {
+      counter-increment: step;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 1rem 1rem 1rem 3.1rem;
+      margin: 0 0 0.7rem;
+      position: relative;
+    }
+    ol.steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0.9rem;
+      top: 1rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    ul.plain, .who ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    ul.plain li, .who li {
+      padding: 0.45rem 0 0.45rem 1.2rem;
+      position: relative;
+      border-bottom: 1px solid var(--line);
+    }
+    ul.plain li:last-child, .who li:last-child { border-bottom: 0; }
+    ul.plain li::before, .who li::before {
+      content: "";
+      width: 0.45rem;
+      height: 0.45rem;
+      background: var(--accent);
+      border-radius: 1px;
+      position: absolute;
+      left: 0.15rem;
+      top: 0.85rem;
+    }
+    .who h3 { margin-top: 1rem; }
+    .price-card, .sample, .form-card, .disclaimer, .alt-offer, .faq details {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem 1.2rem;
+    }
+    .price {
+      font-size: 2rem;
+      font-weight: 730;
+      letter-spacing: -0.03em;
+      margin: 0.15rem 0;
+    }
+    .price span {
+      font-size: 1rem;
+      font-weight: 550;
+      color: var(--muted);
+    }
+    .launch-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+    .sample {
+      background: var(--sample-bg);
+      border-color: #e4c8b0;
+      position: relative;
+    }
+    .sample-banner {
+      background: var(--sample);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      display: inline-block;
+      padding: 0.3rem 0.55rem;
+      border-radius: 4px;
+      margin-bottom: 0.8rem;
+    }
+    .meta {
+      display: grid;
+      gap: 0.35rem 1rem;
+      margin: 0 0 1rem;
+      font-size: 0.98rem;
+    }
+    .meta div span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .ph-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.45rem;
+      margin: 0.8rem 0;
+    }
+    .ph {
+      aspect-ratio: 4 / 3;
+      background: repeating-linear-gradient(45deg, #e7d8c8, #e7d8c8 8px, #eedfd0 8px, #eedfd0 16px);
+      border: 1px dashed #c4a48a;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sample);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .faq details {
+      margin: 0 0 0.55rem;
+    }
+    .faq summary {
+      cursor: pointer;
+      font-weight: 650;
+    }
+    .faq details p { margin: 0.6rem 0 0; color: var(--ink); }
+    .disclaimer {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .disclaimer strong { color: var(--ink); }
+    label {
+      display: block;
+      font-weight: 650;
+      font-size: 0.92rem;
+      margin: 0.85rem 0 0.3rem;
+    }
+    input, textarea {
+      width: 100%;
+      font: inherit;
+      padding: 0.6rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--ink);
+    }
+    textarea { min-height: 6rem; resize: vertical; }
+    .form-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 0.4rem;
+    }
+    .alt-offer {
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+    .alt-offer strong { color: var(--ink); font-weight: 650; }
+    footer {
+      padding: 0.5rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--line);
+    }
+    footer p { margin: 0.7rem 0 0; }
+    @media (max-width: 420px) {
+      .ph-row { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="#top">Proof Visits</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <h1>A real person goes and checks it before you pay.</h1>
+        <p class="sub">You get a signed, timestamped proof page with on-site photos, a short video, and a link anyone can check. Launch price: $49 per visit, Inland Empire.</p>
+        <a class="btn" href="#STRIPE_LINK_49">Book a $49 Proof Visit</a>
+        <p class="fine">We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Book and tell us what to check.</h3>
+            <p>Send the listing, the meet point, and the questions you want answered.</p>
+          </li>
+          <li>
+            <h3>A local person goes there.</h3>
+            <p>They meet the seller, follow your list, and take photos and a short video on site.</p>
+          </li>
+          <li>
+            <h3>You get the proof page.</h3>
+            <p>A signed, timestamped page and a simple certificate, usually within 24 hours of the visit. Anyone you share the link or QR code with can open it.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="what-you-get">
+      <div class="wrap">
+        <h2>What you get</h2>
+        <ul class="plain">
+          <li>Photos taken at the meet point, plus a short video</li>
+          <li>Answers to your checklist (only what could be seen, heard, or shown with the seller present)</li>
+          <li>The name of the person who went</li>
+          <li>The date and time of the visit</li>
+          <li>The location recorded at the meet point (address or map pin; we can keep the public pin general if you ask)</li>
+          <li>A public link and QR code anyone can open</li>
+          <li>A simple certificate file (a record of the visit, not a license, appraisal, or guarantee)</li>
+        </ul>
+        <p class="fine">A typical visit is about 20–40 minutes on site, plus travel.</p>
+      </div>
+    </section>
+
+    <section id="sample">
+      <div class="wrap">
+        <h2>Sample proof page</h2>
+        <article class="sample" aria-label="Sample proof page, not a real visit">
+          <div class="sample-banner">Sample — this is an example, not a real visit</div>
+          <div class="meta">
+            <div><span>Proof page ID</span> SAMPLE-0001</div>
+            <div><span>Item</span> 2018 Honda CR-V, silver (example)</div>
+            <div><span>Listing</span> Example marketplace listing (not a real URL)</div>
+            <div><span>Meet point</span> Public parking lot, Temecula, CA (example)</div>
+            <div><span>Visit date and time</span> Saturday, Dec 5, 2026, 2:14 p.m. Pacific time (example)</div>
+            <div><span>Person who went</span> Alex R., Proof Visits (example name)</div>
+            <div><span>Location recorded</span> At the agreed Temecula meet point (example; exact coordinates omitted in this sample)</div>
+          </div>
+          <h3>Checklist (example answers)</h3>
+          <ul class="plain">
+            <li>Item present and generally matches the listing photos (color and body style): Yes, from what we could see</li>
+            <li>Dashboard mileage display: 84,312 (as shown on the dash; not independently checked)</li>
+            <li>Owner started the vehicle in our presence: Yes</li>
+            <li>Visible body marks we noticed: scratch on the rear bumper; paint chip on the driver’s door</li>
+            <li>Spare tire or kit visible in the cargo area: Yes, a compact spare was present</li>
+            <li>We did not: test drive, lift the car, run a mechanical diagnosis, or confirm title, liens, or ownership</li>
+          </ul>
+          <div class="ph-row" aria-hidden="true">
+            <div class="ph">Sample photo</div>
+            <div class="ph">Sample photo</div>
+            <div class="ph">Sample video</div>
+          </div>
+          <p class="fine">This sample certificate would state that a named person attended at the stated time and recorded what they saw. It would not rate condition, value, or safety.</p>
+          <p class="fine">Example link only: proof.example/p/SAMPLE-0001</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="who" id="who">
+      <div class="wrap">
+        <h2>Who it’s for</h2>
+        <h3>Remote buyers</h3>
+        <p>You found a car, e-bike, appliance, or other item online and you cannot go look at it yourself.</p>
+        <h3>Sellers who want to be believed</h3>
+        <p>You can pay for a visit and share the proof link in your listing so a far-away buyer has more than photos to go on.</p>
+        <h3>Out-of-area renters</h3>
+        <p>You are considering a place in the Inland Empire and want a walk-through recorded by someone who is actually there, before you send a deposit.</p>
+        <p class="fine">If the seller will not meet, we cannot complete the visit.</p>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <div class="price-card">
+          <div class="launch-tag">Launch price</div>
+          <p class="price">$49 <span>per visit</span></p>
+          <p>Includes one visit in the core area (Murrieta, Temecula, Menifee, Wildomar, Lake Elsinore, Canyon Lake, French Valley, Winchester), on-site photos and a short video, your checklist, and the signed proof page and certificate.</p>
+          <p>Other Inland Empire cities (including Riverside, Corona, Moreno Valley, Perris, and Hemet) are often possible. Ask first. We confirm the time and any extra travel before you pay.</p>
+          <p class="fine">The $49 launch price is for this test. It may change later.</p>
+          <p><a class="btn" href="#STRIPE_LINK_49">Book a $49 Proof Visit</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="wrap">
+        <h2>What we’ll need to book</h2>
+        <div class="form-card">
+          <p class="form-note">Have these ready when you pay. For the test, you can also paste them into the payment page or email them after checkout. This form does not send anything until you connect Stripe or a form tool.</p>
+          <form action="#STRIPE_LINK_49" method="get">
+            <label for="item">Item</label>
+            <input id="item" name="item" type="text" placeholder="e.g., 2018 Honda CR-V, silver">
+
+            <label for="listing">Listing URL</label>
+            <input id="listing" name="listing" type="url" placeholder="Marketplace, Craigslist, or other listing">
+
+            <label for="meet">Address or meet point</label>
+            <input id="meet" name="meet" type="text" placeholder="Full address or a public meet place">
+
+            <label for="seller">Seller contact</label>
+            <input id="seller" name="seller" type="text" placeholder="Name and phone or message thread">
+
+            <label for="when">Preferred date and time (Pacific)</label>
+            <input id="when" name="when" type="text" placeholder="First choice and a backup">
+
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Where we send the proof link">
+
+            <label for="phone">Your phone</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="For scheduling texts">
+
+            <label for="check">What to check</label>
+            <textarea id="check" name="check" placeholder="e.g., Does it start? Any visible rust? Is the third bedroom empty?"></textarea>
+
+            <p class="form-note">Paying books the visit at the $49 launch price. We will confirm the time with you and the seller before we go.</p>
+            <p><button class="btn" type="submit">Continue to $49 payment</button></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <div class="faq">
+          <details open>
+            <summary>What do you not do?</summary>
+            <p>We are not mechanics, home inspectors, appraisers, or a licensed inspection service. We do not test drive unless you and the seller both agree and it is safe and lawful to be a passenger only — and even then we are not judging the car’s mechanical condition. We do not confirm ownership, title, liens, or identity. We do not give a value, a safety rating, or a pass/fail result. We write down what we saw and heard at the visit.</p>
+          </details>
+          <details>
+            <summary>How fast do I get the proof page?</summary>
+            <p>Usually within 24 hours after the visit ends, often the same day. Booking itself depends on when the seller can meet, often within one to two days in the core area.</p>
+          </details>
+          <details>
+            <summary>Where do you go?</summary>
+            <p>The launch area is the southwest Inland Empire: Murrieta, Temecula, Menifee, Wildomar, Lake Elsinore, Canyon Lake, French Valley, and Winchester. Riverside, Corona, Moreno Valley, Perris, and Hemet are by request. If your meet point is farther, email us before you pay.</p>
+          </details>
+          <details>
+            <summary>What if the seller refuses or does not show up?</summary>
+            <p>We will not argue our way onto a property or into a vehicle. If we cannot complete the visit because the seller refuses, cancels, or does not show, you can reschedule or get a full refund.</p>
+          </details>
+          <details>
+            <summary>What’s your refund policy?</summary>
+            <p>If we cancel, or if the visit does not happen for a reason on our side or the seller’s, you get a full refund (or a free reschedule if you prefer). If we complete the visit and deliver the proof page, the $49 is for that work, whatever we found. We do not refund because you then decided not to buy.</p>
+          </details>
+          <details>
+            <summary>Who usually pays?</summary>
+            <p>Either side can book. Remote buyers often pay so they can see the item before they send money. Sellers sometimes pay so they can put the proof link in the listing.</p>
+          </details>
+          <details>
+            <summary>What can you look at?</summary>
+            <p>Cars, e-bikes, furniture, appliances, equipment, storage units, and rental walk-throughs are all fine if the seller or host agrees to meet. Tell us what you want checked. We only cover what we can see or what the seller is willing to show. We do not pick locks, move heavy items, or take things apart.</p>
+          </details>
+          <details>
+            <summary>Is the proof page public?</summary>
+            <p>You get a link and a QR code you can share. Anyone with the link can open the page. Ask us if you want the map pin kept general. Do not put personal phone numbers or full addresses on a page you plan to share widely — we will help you keep the public page limited to what is needed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="disclaimer">
+      <div class="wrap">
+        <h2>Please read</h2>
+        <!-- HAVE A LAWYER REVIEW THIS DISCLAIMER BEFORE PUBLISHING -->
+        <div class="disclaimer">
+          <p><strong>Proof Visits documents what a named person saw and heard at a scheduled visit.</strong> It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title or ownership check, or a warranty of condition, safety, or value. The proof page and certificate are a record of that visit, not a certification by a government or professional board. You are responsible for your own purchase, rental, or deposit decision. We are not a law firm, and nothing on this site is legal advice.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="landlords">
+      <div class="wrap">
+        <div class="alt-offer">
+          <p><strong>For landlords:</strong> $29 AI disclosure page. A simple public page that can hold your original, unedited photos and a short note that other images were edited. This does not make your listing legally compliant and is not legal advice.</p>
+          <p><a class="btn btn-small" href="#STRIPE_LINK_29">Get a $29 disclosure page</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
+      <p>© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
+    </div>
+  </footer>
+</body>
+</html>
