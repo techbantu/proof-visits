@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proof Visits — a real person checks it before you pay</title>
   <meta name="description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta property="og:title" content="Proof Visits — a real person checks it before you pay">
+  <meta property="og:description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta property="og:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Proof Visits — a real person checks it before you pay">
+  <meta name="twitter:description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta name="twitter:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23144233'/%3E%3Cpath d='M8 16.5 13 21.5 24 9.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -269,7 +278,51 @@
       font-size: 0.68rem;
       color: var(--muted);
     }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      display: block;
+    }
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 78% 40%;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(244, 240, 232, 0.95) 0%, rgba(244, 240, 232, 0.92) 34%, rgba(244, 240, 232, 0.78) 62%, rgba(244, 240, 232, 0.58) 100%);
+    }
+    .hero-grid { position: relative; z-index: 2; }
     .intro { max-width: 40rem; color: var(--ink); }
+    .how-layout, .trust-layout {
+      display: grid;
+      gap: 1.15rem;
+      align-items: start;
+    }
+    .how-layout { margin-top: 1.25rem; }
+    .how-layout .steps { margin-top: 0; }
+    .trust-layout { margin-top: 0.35rem; }
+    .trust-layout .trust { margin-top: 0; }
+    .support-figure { margin: 0; min-width: 0; }
+    .support-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+    }
     .steps {
       list-style: none;
       margin: 1.25rem 0 0;
@@ -535,7 +588,37 @@
       left: 0;
       top: 0.62rem;
     }
-    .area { margin: 0.4rem 0 1.5rem; }
+    .area {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      margin: 0.4rem 0 1.5rem;
+      padding: 1.25rem 1.15rem 1.05rem;
+      border-radius: 16px;
+    }
+    .area-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      margin: 0;
+      display: block;
+    }
+    .area-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+    }
+    .area-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: rgba(244, 240, 232, 0.9);
+    }
+    .area-copy { position: relative; z-index: 2; }
+    .area-copy h3 { margin-top: 0; }
     .chips {
       display: flex;
       flex-wrap: wrap;
@@ -644,7 +727,32 @@
         gap: 3rem;
       }
       .phone { margin-inline: 0 0 auto; }
-      .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+      .hero-scrim {
+        background: linear-gradient(90deg, rgba(244, 240, 232, 0.95) 0%, rgba(244, 240, 232, 0.9) 38%, rgba(244, 240, 232, 0.62) 62%, rgba(244, 240, 232, 0.34) 100%);
+      }
+      .hero-photo img { object-position: 70% 46%; }
+      .how-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.8fr);
+        align-items: stretch;
+        gap: 1.5rem;
+      }
+      .how-layout .support-figure { height: 100%; }
+      .how-layout .support-figure img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center 40%;
+      }
+      .trust-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.82fr);
+        align-items: stretch;
+        gap: 1.35rem;
+      }
+      .trust-layout .support-figure { height: 100%; }
+      .trust-layout .support-figure img {
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+      }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -679,6 +787,11 @@
 
   <main id="top" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
+      <picture class="hero-photo">
+        <source type="image/webp" srcset="assets/hero-768.webp 768w, assets/hero-1280.webp 1280w" sizes="100vw">
+        <img src="assets/hero-1280.jpg" srcset="assets/hero-768.jpg 768w, assets/hero-1280.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="eager" fetchpriority="high">
+      </picture>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div>
           <p class="kicker">Inland Empire · Launch price $49</p>
@@ -729,6 +842,8 @@
       <div class="wrap">
         <h2>How it works</h2>
         <p class="intro">Remote buyers, sellers, and out-of-area renters use the same three steps. If the seller will not meet, we cannot complete the visit.</p>
+        <div class="how-layout">
+        <div>
         <ol class="steps">
           <li>
             <div class="step-icon" aria-hidden="true">
@@ -767,6 +882,14 @@
           </li>
         </ol>
         <p class="note">A typical visit is about 20–40 minutes on site, plus travel.</p>
+        </div>
+        <figure class="support-figure">
+          <picture>
+            <source type="image/webp" srcset="assets/dashboard-640.webp 640w, assets/dashboard-1152.webp 1152w" sizes="(min-width: 900px) 38vw, calc(100vw - 2.5rem)">
+            <img src="assets/dashboard-1152.jpg" srcset="assets/dashboard-640.jpg 640w, assets/dashboard-1152.jpg 1152w" sizes="(min-width: 900px) 38vw, calc(100vw - 2.5rem)" alt="Illustration: a car's dashboard and odometer. Not a photo from a real visit." width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -946,6 +1069,7 @@
     <section id="trust">
       <div class="wrap">
         <h2>Why trust this</h2>
+        <div class="trust-layout">
         <ul class="trust" role="list">
           <li>
             <div class="trust-icon" aria-hidden="true">
@@ -988,6 +1112,13 @@
             <p>We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
           </li>
         </ul>
+        <figure class="support-figure">
+          <picture>
+            <source type="image/webp" srcset="assets/flatlay-640.webp 640w, assets/flatlay-1152.webp 1152w" sizes="(min-width: 900px) 36vw, calc(100vw - 2.5rem)">
+            <img src="assets/flatlay-1152.jpg" srcset="assets/flatlay-640.jpg 640w, assets/flatlay-1152.jpg 1152w" sizes="(min-width: 900px) 36vw, calc(100vw - 2.5rem)" alt="Illustration: a blank checklist, pen, key fob, phone, and notebook. Not a photo from a real visit." width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+        </figure>
+        </div>
       </div>
     </section>
 
@@ -1027,6 +1158,12 @@
         </div>
 
         <div class="area">
+          <picture class="area-photo">
+            <source type="image/webp" srcset="assets/hills-640.webp 640w, assets/hills-1280.webp 1280w" sizes="(min-width: 1080px) 1040px, calc(100vw - 2.5rem)">
+            <img src="assets/hills-1280.jpg" srcset="assets/hills-640.jpg 640w, assets/hills-1280.jpg 1280w" sizes="(min-width: 1080px) 1040px, calc(100vw - 2.5rem)" alt="" width="1280" height="720" loading="lazy" decoding="async">
+          </picture>
+          <div class="area-scrim" aria-hidden="true"></div>
+          <div class="area-copy">
           <h3>Service area</h3>
           <p>Core area for the $49 launch price:</p>
           <ul class="chips" role="list">
@@ -1040,6 +1177,7 @@
             <li>Winchester</li>
           </ul>
           <p>Riverside and Corona by request. Moreno Valley, Perris, and Hemet are often possible. Ask first. We confirm the time and any extra travel before you pay.</p>
+          </div>
         </div>
 
         <div class="form-card" id="book">
@@ -1152,6 +1290,7 @@
       </div>
       <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
       <p class="foot-meta">© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
+      <p class="foot-meta">Images on this page are AI-generated illustrations, not photos from real visits.</p>
     </div>
   </footer>
 </body>
