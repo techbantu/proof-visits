@@ -797,7 +797,9 @@
           <p class="kicker">Inland Empire · Launch price $49</p>
           <h1 id="hero-title">A real person goes and checks it before you pay.</h1>
           <p class="lede">You get a signed, timestamped proof page with on-site photos, a short video, and a link anyone can check. Launch price: $49 per visit, Inland Empire.</p>
-          <a class="btn" href="#STRIPE_LINK_49">Book a $49 Proof Visit</a>
+<!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
+               To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
+          <a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Book a $49 Proof Visit</a>
           <p class="limit">We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
         </div>
         <figure class="hero-visual">
@@ -1152,7 +1154,9 @@
                 <li>The signed proof page and certificate</li>
               </ul>
               <p>The $49 launch price is for this test. It may change later.</p>
-              <p><a class="btn" href="#STRIPE_LINK_49">Book a $49 Proof Visit</a></p>
+              <!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
+                   To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
+              <p><a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Book a $49 Proof Visit</a></p>
             </div>
           </div>
         </div>
@@ -1182,8 +1186,16 @@
 
         <div class="form-card" id="book">
           <h3 id="book-title">What we’ll need to book</h3>
-          <p class="form-note">Have these ready when you pay. For the test, you can also paste them into the payment page or email them after checkout. This form does not send anything until you connect Stripe or a form tool.</p>
-          <form action="#STRIPE_LINK_49" method="get" aria-labelledby="book-title">
+          <p class="form-note">Have these ready when you pay. For the test, you can also paste them into the payment page or email them after checkout.</p>
+          <!-- EMAIL FALLBACK: the booking form opens the visitor's email app with a "Proof Visit request" to hello@techbantu.us.
+               With JavaScript, the inline script at the end of <body> builds the mailto from the fields (data-mailto-to holds the address).
+               Without JavaScript, the form falls back to action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain"
+               (subject only in the action, so the posted fields become the email body), and the plain mailto link
+               beside the submit button always works.
+               To switch back to Stripe: set this form to action="<real $49 Stripe Payment Link>" method="get", remove enctype,
+               delete the inline script at the end of <body>, and restore the submit label to "Continue to $49 payment"
+               (placeholder: #STRIPE_LINK_49). -->
+          <form action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain" data-mailto-to="hello@techbantu.us" data-mailto-subject="Proof Visit request" aria-labelledby="book-title">
             <div class="fields">
               <div>
                 <label for="item">Item</label>
@@ -1219,13 +1231,15 @@
               </div>
             </div>
             <p class="form-note">Paying books the visit at the $49 launch price. We will confirm the time with you and the seller before we go.</p>
-            <p><button class="btn" type="submit">Continue to $49 payment</button></p>
+            <p><button class="btn" type="submit">Request a visit</button> <a href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Or email hello@techbantu.us to request a visit</a></p>
           </form>
         </div>
 
         <div class="alt-offer">
           <p><strong>For landlords:</strong> $29 AI disclosure page. A simple public page that can hold your original, unedited photos and a short note that other images were edited. This does not make your listing legally compliant and is not legal advice.</p>
-          <p><a class="btn btn-secondary" href="#STRIPE_LINK_29">Get a $29 disclosure page</a></p>
+          <p><!-- EMAIL FALLBACK: until the $29 Stripe link is ready, this button opens a "$29 AI disclosure page request" email to hello@techbantu.us.
+               To switch back to Stripe, replace the mailto href below with the real $29 Stripe Payment Link (placeholder: #STRIPE_LINK_29). -->
+          <a class="btn btn-secondary" href="mailto:hello@techbantu.us?subject=%2429%20AI%20disclosure%20page%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2429%20AI%20disclosure%20page%20for%20landlords.%0A%0AListing%20link%3A%0AItem%20location%3A%0A">Get a $29 disclosure page</a></p>
         </div>
       </div>
     </section>
@@ -1288,10 +1302,34 @@
         <!-- HAVE A LAWYER REVIEW THIS DISCLAIMER BEFORE PUBLISHING -->
         <p><strong>Proof Visits documents what a named person saw and heard at a scheduled visit.</strong> It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title or ownership check, or a warranty of condition, safety, or value. The proof page and certificate are a record of that visit, not a certification by a government or professional board. You are responsible for your own purchase, rental, or deposit decision. We are not a law firm, and nothing on this site is legal advice.</p>
       </div>
-      <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:YOUR_EMAIL@example.com">YOUR_EMAIL@example.com</a></p>
+      <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:hello@techbantu.us">hello@techbantu.us</a></p>
       <p class="foot-meta">© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
       <p class="foot-meta">Images on this page are AI-generated illustrations, not photos from real visits.</p>
     </div>
   </footer>
+  <script>
+    /* EMAIL FALLBACK for the booking form: builds a mailto: URL to hello@techbantu.us with the form fields in the body.
+       Remove this script when the form is switched back to the $49 Stripe Payment Link. */
+    (function () {
+      var form = document.querySelector('form[data-mailto-to]');
+      if (!form) return;
+      form.addEventListener('submit', function (e) {
+        var to = form.getAttribute('data-mailto-to');
+        var subject = form.getAttribute('data-mailto-subject') || 'Proof Visit request';
+        var lines = [];
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!el.name || el.disabled) return;
+          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
+          if (el.tagName === 'BUTTON' || el.type === 'submit') return;
+          var label = form.querySelector('label[for="' + el.id + '"]');
+          var name = label ? label.textContent.trim() : el.name;
+          lines.push(name + ': ' + String(el.value || '').trim());
+        });
+        var body = "Hi RJ,\n\nI'd like to request a $49 Proof Visit.\n\n" + lines.join('\n');
+        e.preventDefault();
+        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      });
+    })();
+  </script>
 </body>
 </html>
