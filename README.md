@@ -10,7 +10,7 @@ Static site served by GitHub Pages from `main`:
 
 The Stripe Payment Links are not set up yet. Until they are, every booking button, the booking form and the contact link open an email to `hello@techbantu.us`:
 
-- "Book a $49 Proof Visit" (hero and pricing) opens an email with the subject "Proof Visit request" and a short prefilled body.
+- "Request a $49 Proof Visit" (hero and pricing) opens an email with the subject "Proof Visit request" and a short prefilled body.
 - "Get a $29 disclosure page" opens an email with the subject "$29 AI disclosure page request".
 - The booking form builds a "Proof Visit request" email whose body holds the entered fields, using a small inline script at the end of `index.html`. Without JavaScript, the form falls back to `action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request"` with `method="post" enctype="text/plain"`, and a plain mailto link beside the "Request a visit" button always works.
 - The footer contact link is `mailto:hello@techbantu.us`.
@@ -26,6 +26,6 @@ Replace those `mailto:` hrefs and the form action with the real Stripe Payment L
 
 ## Before publishing
 
-The legal pages still contain bracketed placeholders (for example `[DATE]`, `[EMAIL]`, `[ADDRESS]`, the legal entity name, retention periods and attorney notes). They must be filled in or resolved before the site is published.
+The legal pages still contain bracketed placeholders (for example `[DATE]`, `[EMAIL]`, `[ADDRESS]`, the legal entity name, retention periods and RJ confirmation notes). They must be filled in or resolved before the site is published.
 
 Commit to `main`; Pages redeploys in about a minute.
