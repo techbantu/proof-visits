@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Proof Visits — a real person checks it before you pay</title>
-  <meta name="description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta name="description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
   <meta property="og:title" content="Proof Visits — a real person checks it before you pay">
-  <meta property="og:description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta property="og:description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
   <meta property="og:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Proof Visits — a real person checks it before you pay">
-  <meta name="twitter:description" content="A local person goes to the car, e-bike, rental, or item, then you get a signed, timestamped proof page. Launch price $49 in the Inland Empire.">
+  <meta name="twitter:description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
   <meta name="twitter:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23144233'/%3E%3Cpath d='M8 16.5 13 21.5 24 9.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <style>
@@ -637,6 +637,7 @@
     }
     .form-card { margin-bottom: 1rem; }
     .form-note { color: var(--muted); font-size: 0.95rem; }
+    .agree { margin-top: 0.6rem; font-size: 0.9rem; }
     .fields { display: grid; gap: 0.15rem 1rem; }
     label {
       display: block;
@@ -796,11 +797,13 @@
         <div>
           <p class="kicker">Inland Empire · Launch price $49</p>
           <h1 id="hero-title">A real person goes and checks it before you pay.</h1>
-          <p class="lede">You get a signed, timestamped proof page with on-site photos, a short video, and a link anyone can check. Launch price: $49 per visit, Inland Empire.</p>
+          <p class="lede">You get a proof page with the visit date and time, on-site photos, a short video, and a link you can share. Launch price: $49 per visit, Inland Empire.</p>
 <!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
                To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
           <a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Book a $49 Proof Visit</a>
+          <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
           <p class="limit">We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
+          <p class="limit">Images on this site are AI-generated illustrations, not photos from real visits.</p>
         </div>
         <figure class="hero-visual">
           <div class="phone" aria-hidden="true">
@@ -832,10 +835,10 @@
                   Cold start on video
                 </li>
               </ul>
-              <p class="ps-foot">PV-0001 · Signed, RJ</p>
+              <p class="ps-foot">PV-0001 · Prepared by RJ</p>
             </div>
           </div>
-          <figcaption class="sr-only">Illustration of a phone showing a sample proof page, not a real visit. The example is a 2017 Honda Civic EX in Temecula, California, with placeholder spots labeled Front, Rear, VIN, and Dash, a short checklist, verification ID PV-0001, and a signature line for RJ.</figcaption>
+          <figcaption class="sr-only">Illustration of a phone showing a sample proof page, not a real visit. The example is a 2017 Honda Civic EX in Temecula, California, with placeholder spots labeled Front, Rear, VIN, and Dash, a short checklist, proof page ID PV-0001, and the checker's name, RJ.</figcaption>
         </figure>
       </div>
     </section>
@@ -867,7 +870,7 @@
               </svg>
             </div>
             <p class="step-no" aria-hidden="true">Step 2</p>
-            <h3>A local checker visits within your agreed window and runs a checklist.</h3>
+            <h3>A local checker visits at a time we confirm with you and the seller, and runs your checklist.</h3>
             <p>We confirm the time with you and the seller before we go. They record only what can be seen, heard, or shown.</p>
           </li>
           <li>
@@ -879,7 +882,7 @@
               </svg>
             </div>
             <p class="step-no" aria-hidden="true">Step 3</p>
-            <h3>You get a signed, timestamped proof page before you pay.</h3>
+            <h3>You get the proof page to review before you pay the seller.</h3>
             <p>The $49 books the visit. The page — on-site photos, a short video, and a link you can share — is what you review before you pay the seller. Usually within 24 hours of the visit.</p>
           </li>
         </ol>
@@ -906,7 +909,7 @@
             <dl class="facts">
               <div>
                 <dt>Item</dt>
-                <dd>2017 Honda Civic EX, listed $14,500 on Facebook Marketplace (example)</dd>
+                <dd>2017 Honda Civic EX, listed $14,500 on an online marketplace (example)</dd>
               </div>
               <div>
                 <dt>Visit</dt>
@@ -919,7 +922,7 @@
             </dl>
 
             <h3>Checklist</h3>
-            <p class="check-lead">Confirmed facts on this example visit:</p>
+            <p class="check-lead">Recorded on this example visit:</p>
             <ul class="checks" role="list">
               <li>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -927,11 +930,11 @@
               </li>
               <li>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Seller's ID name matches the listing</span>
+                <span>Seller showed ID; name matches listing (visual match only)</span>
               </li>
               <li>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>VIN photographed and matches title</span>
+                <span>VIN on the car matches the VIN on the title document the seller showed (visual match only)</span>
               </li>
               <li>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -951,7 +954,7 @@
               </li>
               <li>
                 <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Seller's answers to buyer's 3 questions recorded</span>
+                <span>Seller's answers to buyer's 3 questions recorded (as the seller stated them)</span>
               </li>
             </ul>
 
@@ -1048,20 +1051,22 @@
                 </li>
                 <li>
                   <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Legal title status</span>
+                  <span>Title authenticity, liens, and ownership</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span>Seller identity</span>
+                </li>
+                <li>
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                  <span>Whether an ID or title is genuine</span>
                 </li>
               </ul>
             </div>
 
             <div class="signoff">
-              <p class="vid">Verification ID <strong>PV-0001</strong> (example)</p>
-              <div class="sig-rule">
-                <svg viewBox="0 0 160 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
-                  <path d="M6 32c10 0 8-20 20-18 8 1-2 16 12 12 8-2 2-16 16-12 8 2 4 12 16 8 8-3 6-12 18-8"/>
-                  <path d="M118 22c6 8 10 8 16 2"/>
-                </svg>
-              </div>
-              <p class="sig-caption">Signed, example: RJ, founder</p>
+              <p class="vid">Proof page ID <strong>PV-0001</strong> (example)</p>
+              <p class="sig-caption">Prepared by (example): RJ, founder</p>
             </div>
           </div>
         </article>
@@ -1070,7 +1075,7 @@
 
     <section id="trust">
       <div class="wrap">
-        <h2>Why trust this</h2>
+        <h2>What to expect</h2>
         <div class="trust-layout">
         <ul class="trust" role="list">
           <li>
@@ -1090,8 +1095,8 @@
                 <path d="M12 8v4l3 2"/>
               </svg>
             </div>
-            <h3>Every photo time- and location-stamped.</h3>
-            <p>The visit date, time, and meet-point location are on the proof page. Ask us if you want the public pin kept general.</p>
+            <h3>Visit date, time, and meet point recorded.</h3>
+            <p>The proof page shows the visit date and time (Pacific) and the meet-point location, as recorded by the checker. Ask us if you want the public pin kept general.</p>
           </li>
           <li>
             <div class="trust-icon" aria-hidden="true">
@@ -1100,8 +1105,8 @@
                 <path d="M3 4v5h5"/>
               </svg>
             </div>
-            <h3>Full refund if we can't make the visit.</h3>
-            <p>If the seller refuses, cancels, or does not show, or if we cancel, you can reschedule or get a full refund. The FAQ has the full policy.</p>
+            <h3>Refund if we can't complete the visit.</h3>
+            <p>If we cancel, or the seller cancels, refuses to meet, or does not show, you get a full refund or a free reschedule, your choice. After a completed visit the $49 is not refundable because you decide not to buy. See the <a href="refund.html">Refund Policy</a>.</p>
           </li>
           <li>
             <div class="trust-icon" aria-hidden="true">
@@ -1130,7 +1135,7 @@
         <div class="founder-card">
           <div class="avatar"><span>photo coming</span></div>
           <blockquote>
-            <p>I started this because buying something you can't see is a gamble. I live here, I go myself, and my name is on every proof page.</p>
+            <p>I started this because buying something you can't see is a gamble. I live here, for now I go myself, and my name is on every proof page.</p>
           </blockquote>
         </div>
       </div>
@@ -1151,12 +1156,13 @@
                 <li>One visit in the core area</li>
                 <li>On-site photos and a short video</li>
                 <li>Your checklist</li>
-                <li>The signed proof page and certificate</li>
+                <li>The proof page and visit record (PDF)</li>
               </ul>
               <p>The $49 launch price is for this test. It may change later.</p>
               <!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
                    To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
               <p><a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Book a $49 Proof Visit</a></p>
+              <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
             </div>
           </div>
         </div>
@@ -1180,13 +1186,13 @@
             <li>French Valley</li>
             <li>Winchester</li>
           </ul>
-          <p>Riverside and Corona by request. Moreno Valley, Perris, and Hemet are often possible. Ask first. We confirm the time and any extra travel before you pay.</p>
+          <p>Riverside and Corona by request. Moreno Valley, Perris, and Hemet are often possible. Ask first. We confirm the time before we go. Any extra travel charge is confirmed in writing before you pay.</p>
           </div>
         </div>
 
         <div class="form-card" id="book">
           <h3 id="book-title">What we’ll need to book</h3>
-          <p class="form-note">Have these ready when you pay. For the test, you can also paste them into the payment page or email them after checkout.</p>
+          <p class="form-note">Have these ready when you request a visit. You can fill them in below or email them to <a href="mailto:hello@techbantu.us">hello@techbantu.us</a>. Do not send ID numbers, card numbers, or anything sensitive.</p>
           <!-- EMAIL FALLBACK: the booking form opens the visitor's email app with a "Proof Visit request" to hello@techbantu.us.
                With JavaScript, the inline script at the end of <body> builds the mailto from the fields (data-mailto-to holds the address).
                Without JavaScript, the form falls back to action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain"
@@ -1230,7 +1236,8 @@
                 <textarea id="check" name="check" placeholder="e.g., Does it start? Any visible rust? Is the third bedroom empty?"></textarea>
               </div>
             </div>
-            <p class="form-note">Paying books the visit at the $49 launch price. We will confirm the time with you and the seller before we go.</p>
+            <p class="form-note">Sending a request does not book the visit by itself. We will confirm the time with you and the seller before we go. The launch price is $49 per visit.</p>
+            <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
             <p><button class="btn" type="submit">Request a visit</button> <a href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Or email hello@techbantu.us to request a visit</a></p>
           </form>
         </div>
@@ -1240,6 +1247,7 @@
           <p><!-- EMAIL FALLBACK: until the $29 Stripe link is ready, this button opens a "$29 AI disclosure page request" email to hello@techbantu.us.
                To switch back to Stripe, replace the mailto href below with the real $29 Stripe Payment Link (placeholder: #STRIPE_LINK_29). -->
           <a class="btn btn-secondary" href="mailto:hello@techbantu.us?subject=%2429%20AI%20disclosure%20page%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2429%20AI%20disclosure%20page%20for%20landlords.%0A%0AListing%20link%3A%0AItem%20location%3A%0A">Get a $29 disclosure page</a></p>
+          <p class="form-note agree">By requesting the $29 disclosure page you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
         </div>
       </div>
     </section>
@@ -1250,18 +1258,17 @@
         <div class="faq">
           <details>
             <summary>What do you check?</summary>
-            <p>We document what we can see, hear, or what the seller is willing to show. A visit can include photos at the meet point, a short video, and your checklist — for example that the item was at the address; that the VIN, odometer, sides, and interior were photographed; that a cold start was filmed; that dashboard warning lights were noted; and that the seller’s answers to your questions were recorded. You also get the name of the person who went, the date and time, the location recorded at the meet point, a public link and QR code, and a simple certificate file. The certificate is a record of the visit, not a license, appraisal, or guarantee.</p>
-            <p>The sample proof page is an example for illustration. Comparing a VIN to a title the seller shows, or a name on an ID the seller shows to the listing, is a visual note of what was in front of the checker. It is not a search of legal title, liens, ownership, or identity.</p>
+            <p>We document what we can see, hear, or what the seller is willing to show. A visit can include photos at the meet point, a short video, and your checklist — for example that the item was at the address; that the VIN, odometer, sides, and interior were photographed; that a cold start was filmed; that dashboard warning lights were noted; and that the seller’s answers to your questions were recorded. You also get the name of the person who went, the date and time, the location recorded at the meet point, a public link and QR code, and a visit record (PDF). It is a record of the visit, not a license, appraisal, or guarantee.</p>
+            <p>The sample proof page is an example for illustration. Where a checklist item says the seller showed an ID or a title, it is a note of what the seller chose to show the checker. We don't verify that an ID or title is authentic, valid, or free of liens, and we don't confirm identity, ownership, or title status. We don't keep copies of IDs.</p>
           </details>
           <details>
             <summary>What don’t you check?</summary>
-            <p>We are not mechanics, home inspectors, appraisers, or a licensed inspection service. We do not test drive unless you and the seller both agree and it is safe and lawful to be a passenger only — and even then we are not judging the car’s mechanical condition. We do not confirm ownership, title, liens, or identity. We do not give a value, a safety rating, or a pass/fail result. We write down what we saw and heard at the visit.</p>
+            <p>We are not mechanics, home inspectors, appraisers, or a licensed inspection service. We do not drive, test drive, or ride in the vehicle. We do not confirm ownership, title, liens, or identity. We do not give a value, a safety rating, or a pass/fail result. We write down what we saw and heard at the visit.</p>
             <p>We also do not check mechanical condition, accident history, or legal title status. We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
           </details>
           <details>
             <summary>What’s your refund policy?</summary>
-            <p>We will not argue our way onto a property or into a vehicle. If we cannot complete the visit because the seller refuses, cancels, or does not show, you can reschedule or get a full refund. If the seller will not meet, we cannot complete the visit.</p>
-            <p>If we cancel, or if the visit does not happen for a reason on our side or the seller’s, you get a full refund (or a free reschedule if you prefer). If we complete the visit and deliver the proof page, the $49 is for that work, whatever we found. We do not refund because you then decided not to buy.</p>
+            <p>If we cancel, or if the visit does not happen because the seller refuses to meet, cancels, or does not show, you get a full refund or a free reschedule, your choice. If we complete the visit and deliver the proof page, the $49 is for that work, whatever we found. We do not refund because you decided not to buy or did not like what the seller showed. We will not argue our way onto a property or into a vehicle. Full details: <a href="refund.html">Refund Policy</a>.</p>
           </details>
           <details>
             <summary>How fast do I get the proof page?</summary>
@@ -1300,9 +1307,10 @@
       <div class="legal">
         <h2>Please read</h2>
         <!-- HAVE A LAWYER REVIEW THIS DISCLAIMER BEFORE PUBLISHING -->
-        <p><strong>Proof Visits documents what a named person saw and heard at a scheduled visit.</strong> It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title or ownership check, or a warranty of condition, safety, or value. The proof page and certificate are a record of that visit, not a certification by a government or professional board. You are responsible for your own purchase, rental, or deposit decision. We are not a law firm, and nothing on this site is legal advice.</p>
+        <p><strong>Proof Visits documents what a named person saw and heard at a scheduled visit.</strong> It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title or ownership check, or a warranty of condition, safety, or value. The proof page and visit record are a record of that visit, not a certification by a government or professional board. You are responsible for your own purchase, rental, or deposit decision. We are not a law firm, and nothing on this site is legal advice. Our responsibility for any visit is limited as stated in the <a href="terms.html">Terms of Service</a>.</p>
       </div>
       <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:hello@techbantu.us">hello@techbantu.us</a></p>
+      <p class="foot-meta"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a></p>
       <p class="foot-meta">© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
       <p class="foot-meta">Images on this page are AI-generated illustrations, not photos from real visits.</p>
     </div>
