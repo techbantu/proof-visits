@@ -5,6 +5,10 @@ Static site served by GitHub Pages from `main`:
 - `index.html`: the landing page
 - `terms.html`, `privacy.html`, `refund.html`: Terms of Service, Privacy Policy and Refund Policy, linked from the footer of every page. The landing page also links them in an agreement line next to the booking buttons and the booking form, and links the Refund Policy from the refund card and the refund FAQ.
 - `assets/`: same-origin images used by the page
+- `404.html`: not-found page (GitHub Pages serves it for any missing path; uses absolute `/proof-visits/` links)
+- `robots.txt`, `sitemap.xml`: search engine basics
+- `assets/shot-*.jpg|webp`: crops of the illustrations used as sample photos on the sample proof page
+- `assets/apple-touch-icon.png`: home-screen icon
 - `assets/fonts/`: self-hosted variable fonts (Fraunces, Inter, JetBrains Mono, all SIL Open Font License), so the page makes no third-party font requests
 
 ## Design

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://techbantu.github.io/proof-visits/sitemap.xml
