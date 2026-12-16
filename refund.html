@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Refund Policy — Proof Visits</title>
+  <title>Refund Policy | Proof Visits</title>
   <meta name="description" content="Refund Policy for Proof Visits, Inland Empire.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23144233'/%3E%3Cpath d='M8 16.5 13 21.5 24 9.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b2230'/%3E%3Cpath d='M8 12V8h4M20 8h4v4M24 20v4h-4M12 24H8v-4' fill='none' stroke='%23f2a93b' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f2a93b'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#1b2230">
   <style>
     :root {
       --bg: #f4f0e8;
@@ -760,6 +762,27 @@
     .doc li { margin: 0.35rem 0; }
     .doc-section { padding: 2.5rem 0 3.5rem; }
     .nav-links a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
+    /* New look, shared with index.html */
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    :root {
+      --bg: #e8ece3; --bg-band: #1b2230; --card: #fbfcf8; --ink: #1b2230; --muted: #414a5a; --line: #c9d1c2;
+      --accent: #1f4d3f; --accent-hover: #153a2f; --accent-soft: #dce2d5; --focus: #0b57d0;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    body::before { display: none; }
+    header { background: #1b2230; color: #eef1ea; }
+    header .brand { color: #eef1ea; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: 1.2rem; }
+    header .nav-links a { color: #b9c1cf; }
+    header .nav-links a:hover, header .nav-links a[aria-current="page"] { color: #fff; }
+    .doc h1, .doc h2 { font-family: "Fraunces", Georgia, serif; font-weight: 500; letter-spacing: -0.015em; }
+    .doc h1 { font-size: clamp(2.2rem, 6vw, 3.4rem); line-height: 1.05; margin-bottom: 1rem; }
+    .doc h2 { font-size: 1.45rem; }
+    .doc-section { padding: 3.5rem 0 4.5rem; }
+    footer { color: #b9c1cf; border-top: 0; padding: 3rem 0; }
+    footer a { color: #eef1ea; }
+    footer .footer-limit { background: transparent; border: 0; border-bottom: 1px solid rgba(255,255,255,.14); border-radius: 0; padding: 0 0 1rem; color: #fff; }
+    footer .foot-meta, footer .legal { color: #b9c1cf; }
   </style>
 </head>
 <body>
@@ -768,8 +791,9 @@
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
         <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="currentColor"/>
-          <path d="M8 16.5 13 21.5 24 9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect width="32" height="32" rx="9" fill="#252e3f"/>
+          <path d="M8 12V8h4M20 8h4v4M24 20v4h-4M12 24H8v-4" fill="none" stroke="#f2a93b" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3.2" fill="#f2a93b"/>
         </svg>
         Proof Visits
       </a>
@@ -785,7 +809,7 @@
     <section class="doc-section">
       <div class="wrap doc">
         <h1>Refund Policy</h1>
-        <p>Last updated: December 15, 2026</p>
+        <p>Last updated: December 16, 2026</p>
         <p>Price: launch price $49 per visit. Contact for refunds: <a href="mailto:hello@techbantu.us">hello@techbantu.us</a>.</p>
         <h2>You get a full refund, or a free reschedule if you prefer, when:</h2>
         <ul>
@@ -821,7 +845,7 @@
       </div>
       <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:hello@techbantu.us">hello@techbantu.us</a></p>
       <p class="foot-meta"><a href="index.html">Home</a> · <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a></p>
-      <p class="foot-meta">© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
+      <p class="foot-meta">© 2026 TechBantu IT Solutions LLC. This site is a test offer. Prices are launch prices.</p>
     </div>
   </footer>
 </body>
