@@ -24,8 +24,8 @@ The Stripe Payment Links are not set up yet. Until they are, every booking butto
 
 Replace those `mailto:` hrefs and the form action with the real Stripe Payment Link URLs when they exist.
 
-## Before publishing
+## Legal pages
 
-The legal pages still contain bracketed placeholders (for example `[DATE]`, `[EMAIL]`, `[ADDRESS]`, the legal entity name, retention periods and RJ confirmation notes). They must be filled in or resolved before the site is published.
+The Terms, Privacy and Refund pages name TechBantu as the operator, use December 15, 2026 as the date, give Murrieta, California as the location, and use `hello@techbantu.us` as the contact email. The Stripe placeholders above remain only inside HTML comments in `index.html`.
 
 Commit to `main`; Pages redeploys in about a minute.
