@@ -3,1295 +3,720 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Proof Visits — a real person checks it before you pay</title>
-  <meta name="description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
-  <meta property="og:title" content="Proof Visits — a real person checks it before you pay">
-  <meta property="og:description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
+  <title>Proof Visits: a real person checks it before you pay</title>
+  <meta name="description" content="Buying a car, e-bike, or rental you can't see? A named local person goes to it, films it, and sends you a dated proof page before you pay. $49 launch price in the Inland Empire.">
+  <meta name="theme-color" content="#1b2230">
+  <meta property="og:title" content="Proof Visits: see it before you send the money">
+  <meta property="og:description" content="A named local person goes to the car, e-bike, rental, or item and sends you a dated proof page with photos and video. $49 launch price in the Inland Empire.">
   <meta property="og:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://techbantu.github.io/proof-visits/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Proof Visits — a real person checks it before you pay">
-  <meta name="twitter:description" content="A local person goes to the car, e-bike, rental, or item, and documents it. You get a proof page with the visit date and time, photos, and a short video. Launch price $49 in the Inland Empire.">
+  <meta name="twitter:title" content="Proof Visits: see it before you send the money">
+  <meta name="twitter:description" content="A named local person goes to the car, e-bike, rental, or item and sends you a dated proof page with photos and video. $49 launch price in the Inland Empire.">
   <meta name="twitter:image" content="https://techbantu.github.io/proof-visits/assets/og-image.jpg">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23144233'/%3E%3Cpath d='M8 16.5 13 21.5 24 9.5' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="canonical" href="https://techbantu.github.io/proof-visits/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231b2230'/%3E%3Cpath d='M8 12V8h4M20 8h4v4M24 20v4h-4M12 24H8v-4' fill='none' stroke='%23f2a93b' stroke-width='2.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23f2a93b'/%3E%3C/svg%3E">
+  <link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Proof Visits",
+    "description": "Documentation visits: a named local person visits an item before you buy or rent it and sends a dated proof page with photos and video. Not an inspection, appraisal, or warranty.",
+    "url": "https://techbantu.github.io/proof-visits/",
+    "email": "hello@techbantu.us",
+    "image": "https://techbantu.github.io/proof-visits/assets/og-image.jpg",
+    "priceRange": "$29-$49",
+    "areaServed": ["Murrieta, CA", "Temecula, CA", "Menifee, CA", "Wildomar, CA", "Lake Elsinore, CA", "Canyon Lake, CA", "French Valley, CA", "Winchester, CA"],
+    "address": { "@type": "PostalAddress", "addressLocality": "Murrieta", "addressRegion": "CA", "addressCountry": "US" },
+    "parentOrganization": { "@type": "Organization", "name": "TechBantu IT Solutions LLC", "url": "https://www.techbantu.us" }
+  }
+  </script>
   <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fraunces-latin-full-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; font-display: swap; }
+    @font-face { font-family: "Inter"; src: url("assets/fonts/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+    @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-style: normal; font-display: swap; }
+
+    /* Palette: dusk over the Temecula hills.
+       dusk  #1b2230  night-blue ink, dark bands
+       sage  #e8ece3  chaparral paper, page ground
+       pine  #1f4d3f  brand, links, buttons
+       amber #f2a93b  golden hour: viewfinder, stamp, highlights on dark
+       rust  #a8432c  only for "not checked"
+       paper #fbfcf8  documents and forms */
     :root {
-      --bg: #f4f0e8;
-      --bg-band: #e7e0d4;
-      --card: #fffcf7;
-      --ink: #1c1916;
-      --muted: #3e3933;
-      --line: #ddd4c6;
-      --accent: #144233;
-      --accent-hover: #0d2e23;
-      --accent-soft: #e7f0eb;
-      --focus: #0842a0;
-      --tile: #e6dfd2;
-      --not-bg: #f7f1e6;
-      --border-strong: #6b6358;
-      --shadow: 0 24px 60px rgba(28, 25, 22, 0.08);
-      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --mono: ui-monospace, "Cascadia Code", "Segoe UI Mono", Menlo, Consolas, monospace;
+      --dusk: #1b2230; --dusk-2: #252e3f;
+      --sage: #e8ece3; --sage-2: #dce2d5;
+      --pine: #1f4d3f; --pine-deep: #153a2f;
+      --amber: #f2a93b; --rust: #a8432c; --paper: #fbfcf8;
+      --ink: #1b2230; --ink-2: #414a5a; --line: #c9d1c2;
+      --on-dark: #eef1ea; --on-dark-2: #b9c1cf;
+      --focus: #0b57d0;
+      --display: "Fraunces", "Iowan Old Style", Georgia, serif;
+      --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+      --measure: 36rem;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { background: var(--bg); color-scheme: light; }
-    @media (prefers-reduced-motion: no-preference) {
-      html { scroll-behavior: smooth; }
-    }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.6;
-      font-size: 1.0625rem;
-      text-size-adjust: 100%;
-    }
-    body::before {
-      content: "";
-      display: block;
-      height: 4px;
-      background: var(--accent);
-    }
+    html { background: var(--sage); color-scheme: light; -webkit-text-size-adjust: 100%; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+    body { margin: 0; font-family: var(--sans); font-size: 1.0625rem; line-height: 1.6; color: var(--ink); background: var(--sage); }
+    img, svg { max-width: 100%; display: block; }
+    a { color: var(--pine); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--pine-deep); text-decoration-thickness: 2px; }
     :focus { outline: none; }
-    :focus-visible {
-      outline: 3px solid var(--focus);
-      outline-offset: 2px;
-      box-shadow: 0 0 0 2px #fff;
-    }
-    #top:focus, #top:focus-visible { outline: none; box-shadow: none; }
-    img, svg { max-width: 100%; }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-      border: 0;
-    }
-    .skip {
-      position: absolute;
-      left: 1rem;
-      top: 0;
-      transform: translateY(-140%);
-      background: #fff;
-      color: var(--ink);
-      padding: 0.65rem 0.9rem;
-      z-index: 20;
-      border-radius: 0 0 8px 8px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-    .skip:focus, .skip:focus-visible { transform: none; }
-    .wrap {
-      width: min(1080px, 100%);
-      margin-inline: auto;
-      padding-inline: 1.25rem;
-    }
-    a { color: var(--accent); }
-    a:hover { color: var(--accent-hover); }
-    .header-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem 1.5rem;
-      padding-block: 1rem 0.85rem;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      font-size: 1.05rem;
-    }
-    .brand svg { display: block; flex: 0 0 auto; }
-    nav { margin-left: auto; }
-    .nav-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem 1rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-    .nav-links a {
-      color: var(--ink);
-      font-weight: 600;
-      font-size: 0.98rem;
-      text-underline-offset: 0.18em;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    section { padding: 3.25rem 0; }
-    section[id] { scroll-margin-top: 1rem; }
-    h1, h2, h3 { line-height: 1.15; letter-spacing: -0.03em; font-weight: 700; }
-    h1 {
-      font-size: clamp(2.15rem, 8vw, 3.7rem);
-      margin: 0 0 1rem;
-      text-wrap: balance;
-    }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+    #main:focus-visible { outline: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip { position: absolute; left: 1rem; top: 0; z-index: 50; transform: translateY(-140%); background: var(--paper); color: var(--ink); padding: 0.65rem 0.9rem; border-radius: 0 0 8px 8px; font-weight: 700; text-decoration: none; }
+    .skip:focus-visible { transform: none; }
+    .wrap { width: min(1160px, 100%); margin-inline: auto; padding-inline: clamp(1.15rem, 4vw, 2.25rem); }
+    p { margin: 0 0 1rem; }
+    h1, h2, h3, h4 { margin: 0; font-weight: 600; }
     h2 {
-      font-size: clamp(1.55rem, 3vw, 2.15rem);
-      margin: 0 0 0.85rem;
-      text-wrap: balance;
+      font-family: var(--display); font-variation-settings: "opsz" 144, "SOFT" 50; font-weight: 500;
+      font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.04; letter-spacing: -0.02em;
+      margin-bottom: 1.1rem; text-wrap: balance; max-width: 18ch;
+    }
+    h3 { font-size: 1.1rem; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 0.35rem; }
+    .intro { max-width: var(--measure); color: var(--ink-2); font-size: 1.12rem; }
+    section { padding-block: clamp(4rem, 9vw, 7.5rem); }
+    section[id] { scroll-margin-top: 4.5rem; }
+
+    .btn { display: inline-flex; align-items: center; gap: 0.55rem; font: 650 1.02rem/1.15 var(--sans); padding: 0.95rem 1.35rem; border-radius: 999px; border: 2px solid var(--pine); background: var(--pine); color: #fff; text-decoration: none; cursor: pointer; }
+    .btn:hover { background: var(--pine-deep); border-color: var(--pine-deep); color: #fff; }
+    .btn-amber { background: var(--amber); border-color: var(--amber); color: var(--dusk); }
+    .btn-amber:hover { background: #ffbd55; border-color: #ffbd55; color: var(--dusk); }
+    .btn-ghost { background: transparent; color: var(--pine); }
+    .btn-ghost:hover { background: rgba(31, 77, 63, 0.08); color: var(--pine-deep); }
+    .btn .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; background: currentColor; }
+
+    .site-head { position: sticky; top: 0; z-index: 30; background: rgba(27, 34, 48, 0.88); -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px); color: var(--on-dark); }
+    .head-inner { display: flex; align-items: center; gap: 1rem 2rem; min-height: 4rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--on-dark); text-decoration: none; font-family: var(--display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.01em; font-variation-settings: "opsz" 40, "SOFT" 100; }
+    .brand:hover { color: #fff; }
+    .site-head nav { margin-left: auto; }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+    .nav-links a { color: var(--on-dark-2); text-decoration: none; font-weight: 550; font-size: 0.95rem; }
+    .nav-links a:hover { color: #fff; }
+    .head-cta { padding: 0.6rem 1rem; font-size: 0.92rem; }
+    @media (max-width: 860px) { .site-head nav { display: none; } .head-cta { margin-left: auto; } }
+
+    /* Hero: the viewfinder */
+    .hero { position: relative; isolation: isolate; min-height: min(calc(100svh - 4rem), 860px); display: grid; align-items: end; padding-block: 0; color: var(--on-dark); background: var(--dusk); overflow: hidden; }
+    .hero-photo, .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; z-index: -2; }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(20, 25, 36, 0.92) 0%, rgba(20, 25, 36, 0.7) 38%, rgba(20, 25, 36, 0.05) 72%), linear-gradient(0deg, rgba(20, 25, 36, 0.85) 0%, rgba(20, 25, 36, 0) 45%); }
+    .finder { position: absolute; z-index: 0; pointer-events: none; inset: clamp(1rem, 3vw, 2.25rem); }
+    .finder i { position: absolute; width: clamp(28px, 4vw, 54px); height: clamp(28px, 4vw, 54px); border: 0 solid var(--amber); }
+    .finder i:nth-child(1) { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; }
+    .finder i:nth-child(2) { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; }
+    .finder i:nth-child(3) { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; }
+    .finder i:nth-child(4) { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; }
+    .hud { position: absolute; z-index: 1; top: clamp(2.4rem, 5vw, 3.6rem); right: clamp(3.4rem, 7vw, 6.5rem); display: grid; justify-items: end; gap: 0.3rem; font: 500 0.82rem/1.3 var(--mono); color: var(--on-dark); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); font-variant-numeric: tabular-nums; }
+    .rec { display: inline-flex; align-items: center; gap: 0.45rem; color: #fff; font-weight: 700; }
+    .rec::before { content: ""; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #ff4a3d; box-shadow: 0 0 0 3px rgba(255, 74, 61, 0.25); }
+    .hud .loc { color: var(--amber); }
+    .hero-copy { position: relative; z-index: 1; padding-block: clamp(6rem, 14vh, 9rem) clamp(3.2rem, 8vh, 5.5rem); max-width: 44rem; }
+    .hero h1 { font-family: var(--display); font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 1; font-weight: 400; font-size: clamp(2.9rem, 8.4vw, 6.4rem); line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 1.5rem; text-wrap: balance; }
+    .hero h1 span { display: block; font-style: italic; font-weight: 300; color: var(--amber); margin-top: 0.12em; }
+    .hero .lede { font-size: clamp(1.08rem, 1.6vw, 1.25rem); max-width: 34rem; color: #e3e7ee; margin-bottom: 2rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.4rem; }
+    .hero-actions .text-link { color: var(--on-dark); font-weight: 600; }
+    .hero-actions .text-link:hover { color: #fff; }
+    .hero-fine { margin: 1.6rem 0 0; font-size: 0.88rem; color: var(--on-dark-2); max-width: 34rem; }
+    .shutter { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+    @media (prefers-reduced-motion: no-preference) {
+      .shutter { animation: shutter 0.9s ease-out 0.25s 1 both; }
+      .finder i { animation: lock 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s 1 both; }
+      .finder i:nth-child(1) { --dx: -18px; --dy: -18px; }
+      .finder i:nth-child(2) { --dx: 18px; --dy: -18px; }
+      .finder i:nth-child(3) { --dx: 18px; --dy: 18px; }
+      .finder i:nth-child(4) { --dx: -18px; --dy: 18px; }
+      .rec::before { animation: blink 1.6s steps(1) infinite; }
+      @keyframes shutter { 0% { opacity: 0; } 12% { opacity: 0.55; } 100% { opacity: 0; } }
+      @keyframes lock { from { transform: translate(var(--dx), var(--dy)); opacity: 0; } to { transform: none; opacity: 1; } }
+      @keyframes blink { 50% { opacity: 0.2; } }
     }
-    h3 { font-size: 1.12rem; margin: 0 0 0.4rem; }
-    p { margin: 0 0 0.9rem; }
-    .kicker {
-      margin: 0 0 0.85rem;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .lede {
-      font-size: 1.12rem;
-      max-width: 38rem;
-      margin: 0 0 1.4rem;
-    }
-    .limit {
-      max-width: 38rem;
-      margin: 0.9rem 0 0;
-      color: var(--ink);
-    }
-    .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      line-height: 1.2;
-      padding: 0.9rem 1.2rem;
-      border-radius: 10px;
-      border: 2px solid var(--accent);
-      cursor: pointer;
-    }
-    button.btn { font-family: inherit; }
-    .btn:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: #fff; }
-    .btn-secondary {
-      background: transparent;
-      color: var(--accent);
-      border: 2px solid var(--accent);
-      font-size: 1rem;
-      padding: 0.8rem 1rem;
-    }
-    .btn-secondary:hover { background: var(--accent-soft); color: var(--accent-hover); }
-    .hero-grid {
-      display: grid;
-      gap: 2.25rem;
-      align-items: center;
-    }
-    .hero-visual { position: relative; min-width: 0; }
-    .phone {
-      width: min(292px, 100%);
-      margin-inline: auto;
-      background: #1c1916;
-      border-radius: 36px;
-      padding: 12px 11px 16px;
-      box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.14) inset,
-        0 28px 60px rgba(28, 25, 22, 0.18);
-    }
-    .phone-speaker {
-      width: 72px;
-      height: 6px;
-      border-radius: 999px;
-      background: #3a342c;
-      margin: 2px auto 10px;
-    }
-    .phone-screen {
-      background: #f7f4ee;
-      border-radius: 26px;
-      padding: 0.85rem 0.8rem 0.95rem;
-      color: var(--ink);
-    }
-    .ps-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .ps-pill {
-      background: var(--accent);
-      color: #fff;
-      border-radius: 999px;
-      padding: 0.15rem 0.45rem;
-      letter-spacing: 0.06em;
-    }
-    .ps-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      margin: 0.55rem 0 0.15rem;
-      line-height: 1.2;
-    }
-    .ps-meta { margin: 0 0 0.65rem; font-size: 0.78rem; color: var(--muted); }
-    .ps-photos {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0.3rem;
-      margin-bottom: 0.65rem;
-    }
-    .ps-photos span {
-      aspect-ratio: 1;
-      background: var(--tile);
-      border-radius: 5px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      font-size: 0.58rem;
-      font-weight: 700;
-      line-height: 1.15;
-      padding: 0.1rem;
-    }
-    .ps-checks {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.78rem;
-    }
-    .ps-checks li {
-      display: flex;
-      gap: 0.35rem;
-      align-items: flex-start;
-      padding: 0.18rem 0;
-    }
-    .ps-checks svg { flex: 0 0 auto; margin-top: 0.12rem; color: var(--accent); }
-    .ps-foot {
-      margin: 0.7rem 0 0;
-      padding-top: 0.55rem;
-      border-top: 1px solid var(--line);
-      font-family: var(--mono);
-      font-size: 0.68rem;
-      color: var(--muted);
-    }
-    .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-    }
-    .hero-photo {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      margin: 0;
-      display: block;
-    }
-    .hero-photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: 78% 40%;
-    }
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(244, 240, 232, 0.95) 0%, rgba(244, 240, 232, 0.92) 34%, rgba(244, 240, 232, 0.78) 62%, rgba(244, 240, 232, 0.58) 100%);
-    }
-    .hero-grid { position: relative; z-index: 2; }
-    .intro { max-width: 40rem; color: var(--ink); }
-    .how-layout, .trust-layout {
-      display: grid;
-      gap: 1.15rem;
-      align-items: start;
-    }
-    .how-layout { margin-top: 1.25rem; }
-    .how-layout .steps { margin-top: 0; }
-    .trust-layout { margin-top: 0.35rem; }
-    .trust-layout .trust { margin-top: 0; }
-    .support-figure { margin: 0; min-width: 0; }
-    .support-figure img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 16px;
-      border: 1px solid var(--line);
-    }
-    .steps {
-      list-style: none;
-      margin: 1.25rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .steps li {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.15rem 1.15rem 1.05rem;
-      min-width: 0;
-    }
-    .step-icon {
-      width: 2.75rem;
-      height: 2.75rem;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      margin-bottom: 0.8rem;
-    }
-    .step-no {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 0.3rem;
-    }
-    .steps p:last-child { margin-bottom: 0; }
-    .note {
-      margin-top: 1rem;
-      color: var(--muted);
-      font-size: 0.98rem;
-    }
-    .sample-section { background: var(--bg-band); }
-    .sample-lead { max-width: 40rem; }
-    .proof {
-      margin-top: 1.25rem;
-      background: var(--card);
-      border: 1px solid #d9d0c2;
-      border-radius: 18px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-    .sample-banner {
-      margin: 0;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.84rem;
-      letter-spacing: 0.04em;
-      padding: 0.7rem 1.25rem;
-    }
-    .proof-body { padding: 1.2rem 1.15rem 1.3rem; }
-    .proof-kicker {
-      margin: 0 0 0.8rem;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-    .facts { margin: 0 0 1.2rem; }
-    .facts div { padding: 0.55rem 0; border-top: 1px solid var(--line); }
-    .facts div:first-child { border-top: 0; padding-top: 0; }
-    .facts dt {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-    .facts dd { margin: 0.15rem 0 0; font-size: 1.05rem; }
-    .facts div:first-child dd {
-      font-size: clamp(1.25rem, 3vw, 1.65rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
-    }
-    .check-lead { margin-bottom: 0.45rem; }
-    .checks, .misses {
-      list-style: none;
-      margin: 0 0 1.15rem;
-      padding: 0;
-    }
-    .checks li, .misses li {
-      display: flex;
-      gap: 0.6rem;
-      align-items: flex-start;
-      padding: 0.38rem 0;
-    }
-    .checks svg, .misses svg { flex: 0 0 auto; margin-top: 0.15rem; }
-    .checks svg { color: var(--accent); }
-    .misses svg { color: var(--border-strong); }
-    .photo-note { font-size: 0.95rem; color: var(--muted); }
-    .photos {
-      list-style: none;
-      margin: 0 0 1.2rem;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.6rem;
-    }
-    .photos li {
-      background: var(--tile);
-      border: 1px solid #b7ad9c;
-      border-radius: 10px;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.25rem;
-      padding: 0.55rem 0.35rem 0.65rem;
-      text-align: center;
-    }
-    .photos svg { width: min(100%, 92px); height: auto; }
-    .photos span {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      line-height: 1.25;
-    }
-    .not-checked {
-      border: 2px solid var(--border-strong);
-      background: var(--not-bg);
-      border-radius: 12px;
-      padding: 0.9rem 1rem 0.4rem;
-      margin-bottom: 1.15rem;
-    }
-    .not-checked h3 { margin-bottom: 0.35rem; }
-    .not-checked .misses { margin-bottom: 0.4rem; }
-    .signoff {
-      border-top: 1px solid var(--line);
-      padding-top: 1rem;
-    }
-    .vid { margin-bottom: 0.75rem; }
-    .vid strong {
-      font-family: var(--mono);
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
-    .sig-rule {
-      max-width: 16rem;
-      min-height: 3.1rem;
-      border-bottom: 1.5px solid var(--ink);
-      display: flex;
-      align-items: flex-end;
-      color: var(--accent);
-    }
-    .sig-rule svg { display: block; width: 9.5rem; height: auto; }
-    .sig-caption { margin: 0.4rem 0 0; font-size: 0.95rem; }
-    .trust {
-      list-style: none;
-      margin: 1.1rem 0 0;
-      padding: 0;
-      display: grid;
-      gap: 0.85rem;
-    }
-    .trust li {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.15rem 1.15rem 0.4rem;
-      min-width: 0;
-    }
-    .trust-icon {
-      width: 2.5rem;
-      height: 2.5rem;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: grid;
-      place-items: center;
-      margin-bottom: 0.75rem;
-    }
-    .founder-card {
-      display: grid;
-      gap: 1.15rem;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.25rem;
-    }
-    .avatar {
-      width: 7.5rem;
-      height: 7.5rem;
-      border-radius: 50%;
-      border: 2px dashed var(--border-strong);
-      background: var(--bg);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 0.6rem;
-    }
-    .avatar span {
-      font-size: 0.92rem;
-      font-weight: 700;
-      line-height: 1.25;
-      color: var(--muted);
-    }
-    blockquote {
-      margin: 0;
-      padding-left: 1rem;
-      border-left: 3px solid var(--accent);
-    }
-    blockquote p {
-      margin: 0;
-      font-size: 1.18rem;
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-    }
-    .price-card, .alt-offer, .form-card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.25rem 1.15rem;
-    }
-    .price-card { margin-bottom: 1.25rem; }
-    .launch-tag {
-      margin: 0 0 0.35rem;
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 0.8rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .price {
-      font-size: clamp(2.8rem, 8vw, 3.4rem);
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin: 0.2rem 0 0.85rem;
-    }
-    .price span {
-      font-size: 1rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      color: var(--muted);
-    }
-    .includes {
-      margin: 0 0 0.9rem;
-      padding: 0;
-      list-style: none;
-    }
-    .includes li {
-      position: relative;
-      padding: 0.28rem 0 0.28rem 1.15rem;
-    }
-    .includes li::before {
-      content: "";
-      width: 0.4rem;
-      height: 0.4rem;
-      border-radius: 1px;
-      background: var(--accent);
-      position: absolute;
-      left: 0;
-      top: 0.62rem;
-    }
-    .area {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      margin: 0.4rem 0 1.5rem;
-      padding: 1.25rem 1.15rem 1.05rem;
-      border-radius: 16px;
-    }
-    .area-photo {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      margin: 0;
-      display: block;
-    }
-    .area-photo img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 46%;
-    }
-    .area-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: rgba(244, 240, 232, 0.9);
-    }
-    .area-copy { position: relative; z-index: 2; }
-    .area-copy h3 { margin-top: 0; }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      list-style: none;
-      margin: 0.6rem 0 0.85rem;
-      padding: 0;
-    }
-    .chips li {
-      border: 1px solid var(--line);
-      background: var(--card);
-      border-radius: 999px;
-      padding: 0.35rem 0.75rem;
-      font-size: 0.95rem;
-      font-weight: 600;
-    }
-    .form-card { margin-bottom: 1rem; }
-    .form-note { color: var(--muted); font-size: 0.95rem; }
-    .agree { margin-top: 0.6rem; font-size: 0.9rem; }
-    .fields { display: grid; gap: 0.15rem 1rem; }
-    label {
-      display: block;
-      font-weight: 650;
-      font-size: 0.95rem;
-      margin: 0.8rem 0 0.3rem;
-    }
-    input, textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 1rem;
-      padding: 0.7rem 0.75rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 8px;
-      background: #fff;
-      color: var(--ink);
-    }
-    textarea { min-height: 6.5rem; resize: vertical; }
-    .alt-offer { color: var(--ink); }
-    .faq details { border-bottom: 1px solid var(--line); }
-    .faq details:first-of-type { border-top: 1px solid var(--line); }
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      padding: 0.95rem 2rem 0.95rem 0;
-      position: relative;
-      list-style: none;
-    }
-    summary::-webkit-details-marker { display: none; }
-    summary::marker { content: ""; }
-    summary::after {
-      content: "";
-      position: absolute;
-      right: 0.2rem;
-      top: 1.25rem;
-      width: 0.5rem;
-      height: 0.5rem;
-      border-right: 2px solid var(--ink);
-      border-bottom: 2px solid var(--ink);
-      transform: rotate(45deg);
-    }
-    details[open] summary::after {
-      transform: rotate(225deg);
-      top: 1.4rem;
-    }
-    .faq details p:last-child { margin-bottom: 1rem; }
-    footer {
-      background: var(--bg-band);
-      padding: 2.25rem 0 2.75rem;
-      border-top: 1px solid #d9d0c2;
-    }
-    .footer-limit {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1rem 1.1rem;
-      margin-bottom: 1rem;
-    }
-    .legal { color: var(--muted); font-size: 0.98rem; }
-    .legal p:last-child { margin-bottom: 0; }
-    .foot-meta { color: var(--muted); font-size: 0.95rem; margin: 0.85rem 0 0; overflow-wrap: anywhere; }
     @media (max-width: 640px) {
-      nav { margin-left: 0; width: 100%; }
+      .hero { min-height: auto; }
+      .hero-photo img { object-position: 70% 50%; }
+      .hero::before { background: linear-gradient(0deg, rgba(20, 25, 36, 0.96) 0%, rgba(20, 25, 36, 0.8) 55%, rgba(20, 25, 36, 0.35) 100%); }
+      .hud { left: 1.9rem; right: auto; justify-items: start; font-size: 0.74rem; }
+      .hero-copy { padding-top: 9rem; }
     }
-    @media (min-width: 720px) {
-      .photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-      .fields { grid-template-columns: 1fr 1fr; }
-      .span-2 { grid-column: 1 / -1; }
-      .founder-card {
-        grid-template-columns: auto 1fr;
-        gap: 1.5rem;
-        padding: 1.6rem 1.7rem;
-      }
-      .trust { grid-template-columns: 1fr 1fr; }
-      .proof-body { padding: 1.5rem 1.6rem 1.6rem; }
-      .price-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 11rem) minmax(0, 1fr);
-        gap: 1rem 1.5rem;
-        align-items: start;
-      }
-    }
+
+    .gaps { padding-block: clamp(3.5rem, 7vw, 5.5rem); border-bottom: 1px solid var(--line); }
+    .gaps-grid { display: grid; gap: 2.5rem; align-items: start; }
+    .gaps h2 { max-width: 14ch; }
+    .gap-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.8rem; }
+    .gap-list .q { display: block; font-family: var(--display); font-style: italic; font-weight: 400; font-size: 1.6rem; line-height: 1.15; font-variation-settings: "opsz" 72, "SOFT" 100; margin-bottom: 0.3rem; }
+    .gap-list p { margin: 0; color: var(--ink-2); max-width: 32rem; }
+    @media (min-width: 860px) { .gaps-grid { grid-template-columns: 0.9fr 1.1fr; gap: 4rem; } }
+
+    .how-grid { display: grid; gap: 3rem; align-items: center; }
+    .steps { list-style: none; margin: 2.2rem 0 0; padding: 0; counter-reset: step; }
+    .steps li { counter-increment: step; position: relative; padding: 0 0 2.2rem 4.2rem; }
+    .steps li::before { content: counter(step); position: absolute; left: 0; top: -0.2rem; width: 2.8rem; height: 2.8rem; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 1.35rem; font-weight: 500; background: var(--dusk); color: var(--amber); }
+    .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.4rem; top: 2.9rem; bottom: 0.3rem; border-left: 2px dotted #9aa595; }
+    .steps p { margin: 0; color: var(--ink-2); max-width: 30rem; }
+    .framed { position: relative; margin: 0; }
+    .framed img { width: 100%; height: auto; border-radius: 4px; }
+    .framed::before, .framed::after { content: ""; position: absolute; width: 42px; height: 42px; border: 0 solid var(--amber); }
+    .framed::before { top: -10px; left: -10px; border-top-width: 3px; border-left-width: 3px; }
+    .framed::after { bottom: 1.6rem; right: -10px; border-bottom-width: 3px; border-right-width: 3px; }
+    .framed figcaption { margin-top: 0.8rem; font-size: 0.85rem; color: var(--ink-2); }
+    @media (min-width: 900px) { .how-grid { grid-template-columns: 1.05fr 0.95fr; gap: 5rem; } }
+
+    .custody { background: var(--dusk); color: var(--on-dark); }
+    .custody h2 { color: #fff; }
+    .custody .intro { color: var(--on-dark-2); }
+    .chain { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; counter-reset: link; }
+    .chain li { counter-increment: link; display: grid; align-content: start; grid-template-columns: 3.2rem 1fr; gap: 0 1rem; padding: 1.4rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+    .chain li::before { content: counter(link); grid-row: span 2; font: 500 0.95rem/1.6 var(--mono); color: var(--amber); }
+    .chain h3 { color: #fff; font-size: 1.15rem; }
+    .chain p { margin: 0; color: var(--on-dark-2); max-width: 34rem; }
+    .chain code { font: 500 0.8rem var(--mono); color: var(--amber); background: rgba(242, 169, 59, 0.1); padding: 0.1rem 0.35rem; border-radius: 4px; }
     @media (min-width: 900px) {
-      section { padding: 4.75rem 0; }
-      .hero-grid {
-        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
-        gap: 3rem;
-      }
-      .phone { margin-inline: 0 0 auto; }
-      .hero-scrim {
-        background: linear-gradient(90deg, rgba(244, 240, 232, 0.95) 0%, rgba(244, 240, 232, 0.9) 38%, rgba(244, 240, 232, 0.62) 62%, rgba(244, 240, 232, 0.34) 100%);
-      }
-      .hero-photo img { object-position: 70% 46%; }
-      .how-layout {
-        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.8fr);
-        align-items: stretch;
-        gap: 1.5rem;
-      }
-      .how-layout .support-figure { height: 100%; }
-      .how-layout .support-figure img {
-        height: 100%;
-        object-fit: cover;
-        object-position: center 40%;
-      }
-      .trust-layout {
-        grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.82fr);
-        align-items: stretch;
-        gap: 1.35rem;
-      }
-      .trust-layout .support-figure { height: 100%; }
-      .trust-layout .support-figure img {
-        height: 100%;
-        object-fit: cover;
-        object-position: center center;
-      }
+      .chain { grid-template-columns: repeat(5, 1fr); gap: 0 1.6rem; }
+      .chain li { grid-template-columns: 1fr; align-content: start; padding: 1.4rem 0 0; border-top: 2px solid rgba(255, 255, 255, 0.18); }
+      .chain li::before { grid-row: auto; margin-bottom: 0.8rem; }
+      .chain li:first-child { border-top-color: var(--amber); }
+      .chain h3 { min-height: 2.7em; margin-bottom: 0.5rem; }
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after {
-        transition: none !important;
-        animation: none !important;
-      }
-    }
+
+    .sample { background: var(--sage-2); }
+    .sample-grid { display: grid; gap: 3.5rem; align-items: start; }
+    .doc { position: relative; background: var(--paper); color: var(--ink); border-radius: 6px; padding: clamp(1.6rem, 4vw, 2.6rem); box-shadow: 0 1px 0 #fff inset, 0 40px 80px -30px rgba(27, 34, 48, 0.45), 0 2px 6px rgba(27, 34, 48, 0.08); max-width: 40rem; }
+    .doc-tag { position: absolute; top: 0; left: 50%; transform: translate(-50%, -50%); background: var(--dusk); color: var(--amber); font: 600 0.75rem/1 var(--sans); padding: 0.5rem 0.85rem; border-radius: 999px; white-space: nowrap; margin: 0; }
+    .doc-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.6rem 1rem; padding-bottom: 1rem; border-bottom: 2px solid var(--dusk); }
+    .doc-brand { font-family: var(--display); font-weight: 600; font-size: 1.15rem; font-variation-settings: "opsz" 40, "SOFT" 100; }
+    .doc-id { font: 600 0.9rem var(--mono); color: var(--pine); }
+    .doc h3 { font-family: var(--display); font-weight: 500; font-size: clamp(1.4rem, 3vw, 1.85rem); line-height: 1.15; margin: 1.3rem 0 1rem; font-variation-settings: "opsz" 72; letter-spacing: -0.01em; max-width: 16ch; }
+    .facts { margin: 0 0 1.4rem; display: grid; gap: 0.55rem; }
+    .facts div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 0.75rem; font-size: 0.95rem; }
+    .facts dt { color: var(--ink-2); }
+    .facts dd { margin: 0; }
+    .mono { font-family: var(--mono); font-size: 0.86rem; }
+    .doc h4 { font-size: 0.95rem; margin: 1.4rem 0 0.6rem; }
+    .ticks, .crosses { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; font-size: 0.95rem; }
+    .ticks li, .crosses li { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.6rem; align-items: start; }
+    .ticks svg { color: var(--pine); margin-top: 0.2rem; }
+    .crosses svg { color: var(--rust); margin-top: 0.2rem; }
+    .shots { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.45rem; }
+    .shots li { aspect-ratio: 4 / 3; border-radius: 4px; background: linear-gradient(160deg, #d9dfd2, #c3cbbb); display: grid; place-items: end start; padding: 0.35rem 0.45rem; font: 500 0.68rem/1.2 var(--mono); color: var(--ink); }
+    .shots li:nth-child(1) { background: linear-gradient(160deg, #3c4659, #1b2230); color: #f2d9a8; }
+    .shots li:nth-child(4) { background: linear-gradient(160deg, #f6c879, #d78d2a); }
+    .not-box { margin-top: 1.4rem; padding: 1rem 1.1rem; border: 1.5px dashed var(--rust); border-radius: 6px; background: #fbf3ef; }
+    .not-box h4 { margin-top: 0; color: var(--rust); }
+    .doc-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: 0.88rem; color: var(--ink-2); }
+    .sig { font-family: var(--display); font-style: italic; font-size: 1.8rem; color: var(--ink); line-height: 1; font-variation-settings: "opsz" 72, "SOFT" 100, "WONK" 1; }
+    .stamp { position: absolute; right: clamp(-1.4rem, -2vw, -0.6rem); top: 5.2rem; width: clamp(104px, 17vw, 140px); height: auto; transform: rotate(-12deg); color: var(--pine); opacity: 0.88; mix-blend-mode: multiply; }
+    .sample-notes p { color: var(--ink-2); max-width: 30rem; }
+    @media (min-width: 960px) { .sample-grid { grid-template-columns: 0.8fr 1.2fr; gap: 5rem; } .sample-notes { position: sticky; top: 6rem; } }
+    @media (max-width: 520px) { .shots { grid-template-columns: repeat(2, 1fr); } .facts div { grid-template-columns: 1fr; gap: 0; } .stamp { top: 2.4rem; right: -0.4rem; width: 92px; } }
+
+    .limits-grid { display: grid; gap: 2.5rem; }
+    .two-lists { display: grid; gap: 1.5rem; }
+    .list-card { padding: 1.6rem; border-radius: 10px; background: var(--paper); border: 1px solid var(--line); }
+    .list-card.no { background: transparent; border: 1.5px dashed #b9a79f; }
+    .list-card h3 { font-family: var(--display); font-weight: 500; font-size: 1.4rem; margin-bottom: 1rem; font-variation-settings: "opsz" 72; }
+    .list-card.no h3 { color: var(--rust); }
+    @media (min-width: 820px) { .two-lists { grid-template-columns: 1fr 1fr; } }
+
+    .pricing { background: var(--paper); }
+    .price-grid { display: grid; gap: 1.5rem; margin-top: 2.5rem; align-items: stretch; }
+    .plan { border-radius: 14px; padding: clamp(1.6rem, 4vw, 2.4rem); border: 1px solid var(--line); background: var(--sage); display: flex; flex-direction: column; }
+    .plan.main { background: var(--dusk); color: var(--on-dark); border-color: var(--dusk); }
+    .plan h3 { font-size: 1.15rem; }
+    .plan .who { color: var(--ink-2); margin: 0 0 1.2rem; }
+    .plan.main .who { color: var(--on-dark-2); }
+    .amount { font-family: var(--display); font-weight: 400; line-height: 0.9; letter-spacing: -0.04em; font-size: clamp(4.2rem, 10vw, 6.5rem); font-variation-settings: "opsz" 144, "SOFT" 100; margin: 0.4rem 0 0.3rem; }
+    .amount sup { font-size: 0.4em; vertical-align: 0.95em; margin-right: 0.04em; }
+    .plan.main .amount { color: var(--amber); }
+    .per { font-size: 0.95rem; color: var(--ink-2); margin: 0 0 1.4rem; }
+    .plan.main .per { color: var(--on-dark-2); }
+    .includes { list-style: none; margin: 0 0 1.6rem; padding: 0; display: grid; gap: 0.5rem; }
+    .includes li { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.55rem; }
+    .includes svg { margin-top: 0.25rem; color: var(--pine); }
+    .plan.main .includes svg { color: var(--amber); }
+    .plan .btn { align-self: flex-start; margin-top: auto; }
+    .plan .agree { font-size: 0.82rem; margin: 0.9rem 0 0; color: var(--ink-2); }
+    .plan.main .agree { color: var(--on-dark-2); }
+    .plan.main .agree a { color: var(--on-dark); }
+    .price-notes { margin-top: 1.8rem; display: grid; gap: 0.4rem; font-size: 0.95rem; color: var(--ink-2); max-width: 46rem; }
+    .price-notes p { margin: 0; }
+    @media (min-width: 880px) { .price-grid { grid-template-columns: 1.35fr 1fr; } }
+
+    .area { position: relative; isolation: isolate; color: #fff; background: var(--dusk); padding-block: clamp(5rem, 12vw, 9rem); overflow: hidden; }
+    .area picture, .area img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+    .area::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(27, 34, 48, 0.2) 0%, rgba(27, 34, 48, 0.85) 72%); }
+    .area h2 { color: #fff; }
+    .towns { list-style: none; margin: 1.6rem 0 1.4rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; max-width: 52rem; }
+    .towns li { font-family: var(--display); font-size: clamp(1.4rem, 3.2vw, 2.3rem); font-weight: 400; font-variation-settings: "opsz" 96, "SOFT" 100; line-height: 1.25; }
+    .area p { max-width: 38rem; color: #e2e6ee; }
+    .area .credit { font-size: 0.8rem; color: var(--on-dark-2); margin: 1.6rem 0 0; }
+
+    .founder-grid { display: grid; gap: 2rem; align-items: center; max-width: 60rem; }
+    .founder blockquote { margin: 0 0 1rem; }
+    .founder blockquote p { font-family: var(--display); font-weight: 400; font-style: italic; font-size: clamp(1.55rem, 3.4vw, 2.4rem); line-height: 1.2; letter-spacing: -0.01em; font-variation-settings: "opsz" 96, "SOFT" 100; text-wrap: pretty; }
+    .founder cite { font-style: normal; font-weight: 600; }
+    .founder cite span { display: block; font-weight: 400; color: var(--ink-2); }
+    .mark-seal { width: 92px; height: 92px; color: var(--pine); }
+    @media (min-width: 760px) { .founder-grid { grid-template-columns: auto 1fr; gap: 3rem; } }
+
+    .book { background: var(--sage-2); }
+    .book-grid { display: grid; gap: 2.5rem; }
+    .form-card { background: var(--paper); border-radius: 14px; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid var(--line); }
+    .fields { display: grid; gap: 1rem; }
+    label { display: block; font-weight: 600; font-size: 0.92rem; margin-bottom: 0.35rem; }
+    .hint { font-weight: 400; color: var(--ink-2); }
+    input, textarea { width: 100%; font: inherit; font-size: 1rem; color: var(--ink); padding: 0.8rem 0.9rem; border-radius: 8px; border: 1.5px solid #8e9a89; background: #fff; }
+    input::placeholder, textarea::placeholder { color: #6b7466; }
+    input:focus-visible, textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; border-color: var(--focus); }
+    textarea { min-height: 7rem; resize: vertical; }
+    .consent { display: grid; grid-template-columns: auto 1fr; gap: 0.6rem; align-items: start; font-weight: 400; font-size: 0.93rem; margin: 0.3rem 0 0; }
+    .consent input { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; accent-color: var(--pine); }
+    .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem; margin-top: 1.4rem; }
+    @media (min-width: 720px) { .fields { grid-template-columns: 1fr 1fr; } .span-2 { grid-column: 1 / -1; } }
+    @media (min-width: 980px) { .book-grid { grid-template-columns: 0.75fr 1.25fr; gap: 4rem; } }
+    .ready-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+    .ready-list li { display: grid; grid-template-columns: 1.3rem 1fr; gap: 0.6rem; color: var(--ink-2); }
+    .ready-list svg { color: var(--pine); margin-top: 0.25rem; }
+
+    .faq-grid { display: grid; gap: 2rem; }
+    .faq { border-top: 1px solid var(--line); }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1rem; align-items: center; padding: 1.2rem 0; font-weight: 600; font-size: 1.08rem; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: ""; flex: 0 0 auto; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 5v10M5 10h10' stroke='%231f4d3f' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 0.9rem no-repeat; border: 1px solid var(--line); }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    @media (prefers-reduced-motion: no-preference) { .faq summary::after { transition: transform 0.2s ease; } }
+    .faq details p { max-width: 42rem; color: var(--ink-2); }
+    @media (min-width: 960px) { .faq-grid { grid-template-columns: 0.7fr 1.3fr; gap: 4rem; } }
+
+    footer { background: var(--dusk); color: var(--on-dark-2); padding-block: 4rem 3rem; font-size: 0.92rem; }
+    footer a { color: var(--on-dark); }
+    footer a:hover { color: #fff; }
+    .foot-line { font-family: var(--display); color: #fff; font-weight: 400; font-size: clamp(1.5rem, 3.2vw, 2.2rem); line-height: 1.15; max-width: 26ch; margin-bottom: 2.2rem; font-variation-settings: "opsz" 96, "SOFT" 100; }
+    .legal { max-width: 52rem; padding: 1.4rem 0; border-top: 1px solid rgba(255, 255, 255, 0.14); border-bottom: 1px solid rgba(255, 255, 255, 0.14); margin-bottom: 1.6rem; }
+    .legal h2 { font-family: var(--sans); font-size: 1rem; font-weight: 700; color: #fff; margin: 0 0 0.6rem; max-width: none; letter-spacing: 0; line-height: 1.4; }
+    .foot-meta { margin: 0 0 0.45rem; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
   </style>
 </head>
 <body>
-  <a class="skip" href="#top">Skip to content</a>
-  <header>
-    <div class="wrap header-inner">
-      <a class="brand" href="#top">
-        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="8" fill="currentColor"/>
-          <path d="M8 16.5 13 21.5 24 9.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="brand" href="#main">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#252e3f"/>
+          <path d="M8 12V8h4M20 8h4v4M24 20v4h-4M12 24H8v-4" fill="none" stroke="#f2a93b" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="16" cy="16" r="3.2" fill="#f2a93b"/>
         </svg>
         Proof Visits
       </a>
       <nav aria-label="On this page">
         <ul class="nav-links">
           <li><a href="#how">How it works</a></li>
+          <li><a href="#custody">How we document</a></li>
           <li><a href="#sample">Sample</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </nav>
+      <a class="btn btn-amber head-cta" href="#book">Request a visit</a>
     </div>
   </header>
 
-  <main id="top" tabindex="-1">
+  <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <picture class="hero-photo">
         <source type="image/webp" srcset="assets/hero-768.webp 768w, assets/hero-1280.webp 1280w" sizes="100vw">
-        <img src="assets/hero-1280.jpg" srcset="assets/hero-768.jpg 768w, assets/hero-1280.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="eager" fetchpriority="high">
+        <img src="assets/hero-1280.jpg" srcset="assets/hero-768.jpg 768w, assets/hero-1280.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" fetchpriority="high">
       </picture>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div>
-          <p class="kicker">Inland Empire · Launch price $49</p>
-          <h1 id="hero-title">A real person goes and checks it before you pay.</h1>
-          <p class="lede">You get a proof page with the visit date and time, on-site photos, a short video, and a link you can share. Launch price: $49 per visit, Inland Empire.</p>
-<!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
-               To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
-          <a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Request a $49 Proof Visit</a>
-          <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
-          <p class="limit">We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
-          <p class="limit">Images on this site are AI-generated illustrations, not photos from real visits.</p>
-        </div>
-        <figure class="hero-visual">
-          <div class="phone" aria-hidden="true">
-            <div class="phone-speaker"></div>
-            <div class="phone-screen">
-              <div class="ps-row">
-                <span>Proof Visits</span>
-                <span class="ps-pill">Sample</span>
-              </div>
-              <p class="ps-title">2017 Honda Civic EX</p>
-              <p class="ps-meta">Temecula, CA · Dec 5, 2026, 2:14 p.m.</p>
-              <div class="ps-photos">
-                <span>Front</span>
-                <span>Rear</span>
-                <span>VIN</span>
-                <span>Dash</span>
-              </div>
-              <ul class="ps-checks">
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  Item at the address
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  VIN photographed
-                </li>
-                <li>
-                  <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  Cold start on video
-                </li>
-              </ul>
-              <p class="ps-foot">PV-0001 · Prepared by RJ</p>
-            </div>
+      <div class="finder" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hud" aria-hidden="true">
+        <span class="rec">REC</span>
+        <span id="hud-time">Pacific time</span>
+        <span class="loc">Murrieta, CA</span>
+      </div>
+      <div class="shutter" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <h1 id="hero-title">See it before you send the money. <span>Someone real goes first.</span></h1>
+          <p class="lede">Buying a car, e-bike, or rental you can't see in person? A named local checker goes to it, films it, and sends you a dated proof page before you pay the seller. $49 in the Inland Empire.</p>
+          <div class="hero-actions">
+            <a class="btn btn-amber" href="#book"><span class="dot" aria-hidden="true"></span>Request a $49 visit</a>
+            <a class="text-link" href="#sample">See a sample proof page</a>
           </div>
-          <figcaption class="sr-only">Illustration of a phone showing a sample proof page, not a real visit. The example is a 2017 Honda Civic EX in Temecula, California, with example spots labeled Front, Rear, VIN, and Dash, a short checklist, proof page ID PV-0001, and the checker's name, RJ.</figcaption>
+          <p class="hero-fine">We record what we see. We don't inspect, appraise, or guarantee the item. Photos on this site are AI-generated illustrations, not real visits.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="gaps" aria-labelledby="gaps-title">
+      <div class="wrap gaps-grid">
+        <h2 id="gaps-title">Three things a listing can't prove on its own.</h2>
+        <ul class="gap-list" role="list">
+          <li>
+            <span class="q">That it exists.</span>
+            <p>Scam listings reuse real photos of real cars. We go to the meet point and film the item where it sits, with the date and time on the record.</p>
+          </li>
+          <li>
+            <span class="q">That it's the one in the photos.</span>
+            <p>We photograph the details you name: the VIN plate, the odometer, the scratch they mentioned, the serial number on the frame.</p>
+          </li>
+          <li>
+            <span class="q">That the seller will show up.</span>
+            <p>If the seller won't meet or won't let us see the item, that tells you something. And you get your $49 back.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap how-grid">
+        <div>
+          <h2 id="how-title">How it works</h2>
+          <p class="intro">Remote buyers, out-of-town renters, and sellers who want to prove their listing all use the same three steps.</p>
+          <ol class="steps">
+            <li>
+              <h3>Send us the listing and your questions.</h3>
+              <p>Paste the link, the meet point, and anything you want filmed: "Start it cold." "Show the tire tread." "Open the garage."</p>
+            </li>
+            <li>
+              <h3>We confirm a time with you and the seller.</h3>
+              <p>A named checker goes at that time, asks the seller on camera if recording is OK, and works through your checklist. A visit is about 20 to 40 minutes on site.</p>
+            </li>
+            <li>
+              <h3>You get the proof page before you pay the seller.</h3>
+              <p>Photos, a short video, the seller's answers in their own words, and a clear list of what we did not check. Usually within 24 hours, often the same day.</p>
+            </li>
+          </ol>
+        </div>
+        <figure class="framed">
+          <picture>
+            <source type="image/webp" srcset="assets/dashboard-640.webp 640w, assets/dashboard-1152.webp 1152w" sizes="(min-width: 900px) 44vw, 92vw">
+            <img src="assets/dashboard-1152.jpg" srcset="assets/dashboard-640.jpg 640w, assets/dashboard-1152.jpg 1152w" sizes="(min-width: 900px) 44vw, 92vw" alt="A car's instrument cluster with the odometer lit, the kind of shot a checker takes." width="1152" height="864" loading="lazy" decoding="async">
+          </picture>
+          <figcaption>Illustration, not a photo from a real visit.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="how">
+    <section id="custody" class="custody" aria-labelledby="custody-title">
       <div class="wrap">
-        <h2>How it works</h2>
-        <p class="intro">Remote buyers, sellers, and out-of-area renters use the same three steps. If the seller will not meet, we cannot complete the visit.</p>
-        <div class="how-layout">
-        <div>
-        <ol class="steps">
+        <h2 id="custody-title">How every visit is documented</h2>
+        <p class="intro">A proof page is only worth something if you can trust where it came from. These five steps happen on every visit, in this order.</p>
+        <ol class="chain">
           <li>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/>
-                <path d="M14 3v5h5"/>
-                <path d="M8 13h8M8 17h5"/>
-              </svg>
-            </div>
-            <p class="step-no" aria-hidden="true">Step 1</p>
-            <h3>Send us the listing.</h3>
-            <p>Include the meet point and the questions you want answered.</p>
+            <h3>Consent on camera</h3>
+            <p>The video opens with the checker asking the seller if recording is OK. If they say no to audio, we film without it. If they refuse to be documented, the visit ends and you're refunded.</p>
           </li>
           <li>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11z"/>
-                <circle cx="12" cy="10" r="2.2"/>
-              </svg>
-            </div>
-            <p class="step-no" aria-hidden="true">Step 2</p>
-            <h3>A local checker visits at a time we confirm with you and the seller, and runs your checklist.</h3>
-            <p>We confirm the time with you and the seller before we go. They record only what can be seen, heard, or shown.</p>
+            <h3>Time and place on the record</h3>
+            <p>The visit date, the Pacific time, and the meet point go on the page. You can ask us to keep the public pin general.</p>
           </li>
           <li>
-            <div class="step-icon" aria-hidden="true">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 3h8l4 4v14a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/>
-                <path d="M15 3v5h5"/>
-                <path d="M8.5 14.5 11 17l4.5-5"/>
-              </svg>
-            </div>
-            <p class="step-no" aria-hidden="true">Step 3</p>
-            <h3>You get the proof page to review before you pay the seller.</h3>
-            <p>The $49 books the visit. The page — on-site photos, a short video, and a link you can share — is what you review before you pay the seller. Usually within 24 hours of the visit.</p>
+            <h3>Originals kept unedited</h3>
+            <p>We don't retouch, filter, or crop out problems. Original files are kept for 90 days, and you can ask for them.</p>
+          </li>
+          <li>
+            <h3>A fingerprint for every file</h3>
+            <p>Each original photo and video gets a SHA-256 fingerprint on the proof page, like <code>9f2c…e41a</code>. If a file is ever changed, its fingerprint stops matching.</p>
+          </li>
+          <li>
+            <h3>A real name, signed</h3>
+            <p>The checker's name and a proof ID you can quote are on every page. For this launch, the checker is RJ, the founder.</p>
           </li>
         </ol>
-        <p class="note">A typical visit is about 20–40 minutes on site, plus travel.</p>
-        </div>
-        <figure class="support-figure">
-          <picture>
-            <source type="image/webp" srcset="assets/dashboard-640.webp 640w, assets/dashboard-1152.webp 1152w" sizes="(min-width: 900px) 38vw, calc(100vw - 2.5rem)">
-            <img src="assets/dashboard-1152.jpg" srcset="assets/dashboard-640.jpg 640w, assets/dashboard-1152.jpg 1152w" sizes="(min-width: 900px) 38vw, calc(100vw - 2.5rem)" alt="Illustration: a car's dashboard and odometer. Not a photo from a real visit." width="1152" height="864" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        </div>
       </div>
     </section>
 
-    <section id="sample" class="sample-section">
-      <div class="wrap">
-        <h2>Sample proof page</h2>
-        <p class="sample-lead">This is the page you get after a visit. The card below is an example for illustration, not a real visit and not a real vehicle.</p>
-        <article class="proof">
-          <p class="sample-banner">SAMPLE — example for illustration</p>
-          <div class="proof-body">
-            <p class="proof-kicker">Proof page</p>
-            <dl class="facts">
-              <div>
-                <dt>Item</dt>
-                <dd>2017 Honda Civic EX, listed $14,500 on an online marketplace (example)</dd>
-              </div>
-              <div>
-                <dt>Visit</dt>
-                <dd>Temecula, CA, Saturday, December 5, 2026, 2:14 p.m. Pacific (example)</dd>
-              </div>
-              <div>
-                <dt>Checker</dt>
-                <dd>RJ, founder (example)</dd>
-              </div>
-            </dl>
-
-            <h3>Checklist</h3>
-            <p class="check-lead">Recorded on this example visit:</p>
-            <ul class="checks" role="list">
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Item exists at the address</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Seller showed ID; name matches listing (visual match only)</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>VIN on the car matches the VIN on the title document the seller showed (visual match only)</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Odometer photographed</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>All 4 sides and interior photographed</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Cold start on video</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Dashboard warning lights noted</span>
-              </li>
-              <li>
-                <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6 10.2 8.4 12.6 14 7.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <span>Seller's answers to buyer's 3 questions recorded (as the seller stated them)</span>
-              </li>
+    <section id="sample" class="sample" aria-labelledby="sample-title">
+      <div class="wrap sample-grid">
+        <div class="sample-notes">
+          <h2 id="sample-title">This is what lands in your inbox.</h2>
+          <p>One page, one link. Share it with your partner, your mechanic, or your bank. The ticks show what was recorded. The dashed box shows what we didn't check, so nobody mistakes it for an inspection.</p>
+          <p>The page here is an example. The car, the visit, and the photos are not real.</p>
+        </div>
+        <article class="doc" aria-label="Sample proof page, an example for illustration">
+          <p class="doc-tag">Sample for illustration, not a real visit</p>
+          <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring" d="M100 100 m-72 0 a72 72 0 1 1 144 0 a72 72 0 1 1 -144 0"/></defs>
+            <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="4"/>
+            <circle cx="100" cy="100" r="54" fill="none" stroke="currentColor" stroke-width="2"/>
+            <text font-family="Inter, sans-serif" font-size="17" font-weight="700" fill="currentColor"><textPath href="#ring" textLength="446" lengthAdjust="spacing">SEEN IN PERSON · PROOF VISITS · SAMPLE · </textPath></text>
+            <path d="M80 101 94 115 122 85" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="doc-head">
+            <span class="doc-brand">Proof Visits</span>
+            <span class="doc-id">PV-0001 (sample)</span>
+          </div>
+          <h3>2017 Honda Civic EX, listed at $14,500</h3>
+          <dl class="facts">
+            <div><dt>Visit</dt><dd class="mono">Sat, Dec 5, 2026, 2:14 p.m. PT</dd></div>
+            <div><dt>Place</dt><dd>Temecula, CA (general area shown)</dd></div>
+            <div><dt>Checker</dt><dd>RJ, founder</dd></div>
+            <div><dt>Ordered by</dt><dd>Buyer</dd></div>
+          </dl>
+          <h4>Recorded at the visit</h4>
+          <ul class="ticks" role="list">
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Seller agreed to recording, on video</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Car present at the meet point</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>VIN on the dash photographed; it looks the same as the VIN on the paper the seller showed (visual comparison only)</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Odometer, all four sides, and interior photographed</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cold start filmed; warning lights noted as seen</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Buyer's 3 questions asked; answers recorded as the seller said them</span></li>
+          </ul>
+          <h4>Photos and video (12 files)</h4>
+          <ul class="shots" role="list" aria-label="Sample photo labels">
+            <li>Video 0:48</li><li>Front</li><li>Rear</li><li>Odometer</li>
+          </ul>
+          <div class="not-box">
+            <h4>Not checked</h4>
+            <ul class="crosses" role="list">
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Mechanical condition, safety, or value</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Accident history, title, liens, or ownership</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Whether any ID or document is genuine, or whether the seller's answers are true</span></li>
             </ul>
-
-            <h3>Photos</h3>
-            <p class="photo-note">Sample tiles stand in for on-site photos. These are drawings, not photographs of a car.</p>
-            <ul class="photos" role="list">
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M36 40 46 22h28l10 18"/>
-                  <path d="M26 40h68v16H26z"/>
-                  <circle cx="42" cy="56" r="6"/>
-                  <circle cx="78" cy="56" r="6"/>
-                  <path d="M34 46h12M74 46h12"/>
-                </svg>
-                <span>Front</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M38 38 46 24h28l8 14"/>
-                  <path d="M26 38h68v16H26z"/>
-                  <circle cx="42" cy="54" r="6"/>
-                  <circle cx="78" cy="54" r="6"/>
-                  <path d="M36 46h8M76 46h8"/>
-                  <path d="M52 50h16"/>
-                </svg>
-                <span>Rear</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 46h84v10H18z"/>
-                  <path d="M28 46 40 30h34l16 16"/>
-                  <path d="M48 30v16"/>
-                  <circle cx="40" cy="56" r="6"/>
-                  <circle cx="84" cy="56" r="6"/>
-                </svg>
-                <span>Driver side</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 46h84v10H18z"/>
-                  <path d="M30 46 46 30h34l12 16"/>
-                  <path d="M72 30v16"/>
-                  <circle cx="36" cy="56" r="6"/>
-                  <circle cx="80" cy="56" r="6"/>
-                </svg>
-                <span>Passenger side</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 26h76v28H22z"/>
-                  <path d="M30 40c6-8 14-8 20 0v10H30z"/>
-                  <path d="M70 40c6-8 14-8 20 0v10H70z"/>
-                  <path d="M22 34h10"/>
-                </svg>
-                <span>Interior</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="28" y="22" width="64" height="30" rx="3"/>
-                  <path d="M36 32h48M36 38h40M36 44h28"/>
-                </svg>
-                <span>VIN</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="60" cy="38" r="18"/>
-                  <path d="M60 38 70 28"/>
-                  <path d="M60 24v4M74 38h4M46 38h-4M60 52v4"/>
-                </svg>
-                <span>Odometer</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 120 72" aria-hidden="true" fill="none" stroke="#3e3933" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M18 46h84v8H18z"/>
-                  <path d="M30 46c6-16 54-16 60 0"/>
-                  <circle cx="46" cy="40" r="3"/>
-                  <circle cx="60" cy="36" r="3"/>
-                  <circle cx="74" cy="40" r="3"/>
-                </svg>
-                <span>Dashboard</span>
-              </li>
-            </ul>
-
-            <div class="not-checked">
-              <h3>Not checked</h3>
-              <ul class="misses" role="list">
-                <li>
-                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Mechanical condition</span>
-                </li>
-                <li>
-                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Accident history</span>
-                </li>
-                <li>
-                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Title authenticity, liens, and ownership</span>
-                </li>
-                <li>
-                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Seller identity</span>
-                </li>
-                <li>
-                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 10h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-                  <span>Whether an ID or title is genuine</span>
-                </li>
-              </ul>
-            </div>
-
-            <div class="signoff">
-              <p class="vid">Proof page ID <strong>PV-0001</strong> (example)</p>
-              <p class="sig-caption">Prepared by (example): RJ, founder</p>
-            </div>
+          </div>
+          <div class="doc-foot">
+            <div><span class="sig">RJ</span><br>Checker, signed (sample)</div>
+            <div class="mono">front.jpg sha256 9f2c…e41a</div>
           </div>
         </article>
       </div>
     </section>
 
-    <section id="trust">
+    <section id="limits" aria-labelledby="limits-title">
+      <div class="wrap limits-grid">
+        <div>
+          <h2 id="limits-title">Clear about what a visit is, and what it isn't.</h2>
+          <p class="intro">You're about to make a money decision. You should know exactly what you're getting.</p>
+        </div>
+        <div class="two-lists">
+          <div class="list-card">
+            <h3>What a visit gives you</h3>
+            <ul class="ticks" role="list">
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A named person who stood next to the item</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Dated photos and video of what was there</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your questions asked, with the seller's answers as they said them</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A shareable page and a PDF visit record</span></li>
+            </ul>
+          </div>
+          <div class="list-card no">
+            <h3>What it is not</h3>
+            <ul class="crosses" role="list">
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Not a mechanic's, home, or licensed inspection</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Not an appraisal, title check, or history report</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Not escrow: never send us money for the item</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Not a guarantee, warranty, or pass/fail verdict</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="pricing" aria-labelledby="pricing-title">
       <div class="wrap">
-        <h2>What to expect</h2>
-        <div class="trust-layout">
-        <ul class="trust" role="list">
-          <li>
-            <div class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="5" width="18" height="14" rx="2"/>
-                <path d="M7 10h6M7 14h10"/>
-              </svg>
-            </div>
-            <h3>A named local person, not an anonymous app.</h3>
-            <p>The proof page names the person who went. For this launch, that is RJ in Murrieta.</p>
-          </li>
-          <li>
-            <div class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="8"/>
-                <path d="M12 8v4l3 2"/>
-              </svg>
-            </div>
-            <h3>Visit date, time, and meet point recorded.</h3>
-            <p>The proof page shows the visit date and time (Pacific) and the meet-point location, as recorded by the checker. Ask us if you want the public pin kept general.</p>
-          </li>
-          <li>
-            <div class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 12a9 9 0 1 0 3-6.7"/>
-                <path d="M3 4v5h5"/>
-              </svg>
-            </div>
-            <h3>Refund if we can't complete the visit.</h3>
-            <p>If we cancel, or the seller cancels, refuses to meet, or does not show, you get a full refund or a free reschedule, your choice. After a completed visit the $49 is not refundable because you decide not to buy. See the <a href="refund.html">Refund Policy</a>.</p>
-          </li>
-          <li>
-            <div class="trust-icon" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M8 6h12M8 12h12M8 18h12"/>
-                <path d="M4 6h.01M4 12h.01M4 18h.01"/>
-              </svg>
-            </div>
-            <h3>We tell you what we didn't check.</h3>
-            <p>We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
-          </li>
+        <h2 id="pricing-title">One price. No surprises.</h2>
+        <p class="intro">Launch pricing for the southwest Inland Empire. Any extra travel is quoted in writing before you pay.</p>
+        <div class="price-grid">
+          <div class="plan main">
+            <h3>Proof Visit</h3>
+            <p class="who">For buyers, renters, and sellers</p>
+            <p class="amount"><sup>$</sup>49</p>
+            <p class="per">per visit, launch price</p>
+            <ul class="includes" role="list">
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One visit in the core area, about 20 to 40 minutes on site</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your checklist, with up to 5 questions for the seller</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Photos, a short video, and file fingerprints</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Proof page, QR code, and PDF visit record</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full refund if the seller doesn't show</span></li>
+            </ul>
+            <!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button goes to the booking form, which opens a "Proof Visit request" email to hello@techbantu.us.
+                 To switch to Stripe, replace href="#book" with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
+            <a class="btn btn-amber" href="#book">Request a $49 visit</a>
+            <p class="agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+          <div class="plan">
+            <h3>Landlord disclosure page</h3>
+            <p class="who">For landlords who used edited or AI-enhanced listing photos</p>
+            <p class="amount"><sup>$</sup>29</p>
+            <p class="per">one-time</p>
+            <ul class="includes" role="list">
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A simple public page with your original, unedited photos</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>A short note that other images were edited</span></li>
+            </ul>
+            <p class="per">This does not make your listing legally compliant and is not legal advice.</p>
+            <!-- EMAIL FALLBACK: until the $29 Stripe link is ready, this button opens a "$29 AI disclosure page request" email to hello@techbantu.us.
+                 To switch back to Stripe, replace the mailto href below with the real $29 Stripe Payment Link (placeholder: #STRIPE_LINK_29). -->
+            <a class="btn btn-ghost" href="mailto:hello@techbantu.us?subject=%2429%20AI%20disclosure%20page%20request&amp;body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2429%20AI%20disclosure%20page%20for%20landlords.%0A%0AListing%20link%3A%0AProperty%20area%3A%0A">Request a $29 page</a>
+            <p class="agree">By requesting the page you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
+          </div>
+        </div>
+        <div class="price-notes">
+          <p>You pay only after we confirm a time with you and the seller. We never ask for card numbers by email.</p>
+          <p>Seller no-show, refusal, or cancellation: full refund or a free reschedule, your choice. Details in the <a href="refund.html">Refund Policy</a>.</p>
+          <p>The $49 launch price is for this test and may change for future bookings.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="area" aria-labelledby="area-title">
+      <picture>
+        <source type="image/webp" srcset="assets/hills-640.webp 640w, assets/hills-1280.webp 1280w" sizes="100vw">
+        <img src="assets/hills-1280.jpg" srcset="assets/hills-640.jpg 640w, assets/hills-1280.jpg 1280w" sizes="100vw" alt="" width="1280" height="720" loading="lazy" decoding="async">
+      </picture>
+      <div class="wrap">
+        <h2 id="area-title">Where we go</h2>
+        <ul class="towns" role="list">
+          <li>Murrieta</li><li>Temecula</li><li>Menifee</li><li>Wildomar</li><li>Lake Elsinore</li><li>Canyon Lake</li><li>French Valley</li><li>Winchester</li>
         </ul>
-        <figure class="support-figure">
-          <picture>
-            <source type="image/webp" srcset="assets/flatlay-640.webp 640w, assets/flatlay-1152.webp 1152w" sizes="(min-width: 900px) 36vw, calc(100vw - 2.5rem)">
-            <img src="assets/flatlay-1152.jpg" srcset="assets/flatlay-640.jpg 640w, assets/flatlay-1152.jpg 1152w" sizes="(min-width: 900px) 36vw, calc(100vw - 2.5rem)" alt="Illustration: a blank checklist, pen, key fob, phone, and notebook. Not a photo from a real visit." width="1152" height="864" loading="lazy" decoding="async">
-          </picture>
-        </figure>
-        </div>
+        <p>Riverside, Corona, Moreno Valley, Perris, and Hemet by request. Ask before you pay and we'll confirm the time and any travel charge in writing.</p>
+        <p class="credit">Illustration of the wine-country hills, not a real photo.</p>
       </div>
     </section>
 
-    <section id="founder">
-      <div class="wrap">
-        <h2>Run by RJ, Murrieta, CA.</h2>
-        <div class="founder-card">
-          <div class="avatar"><span>photo coming</span></div>
+    <section class="founder" aria-labelledby="founder-title">
+      <div class="wrap founder-grid">
+        <svg class="mark-seal" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M28 38V28h10M62 28h10v10M72 62v10H62M38 72H28V62" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="7" fill="#f2a93b"/>
+        </svg>
+        <div>
+          <h2 id="founder-title" class="sr-only">Who runs Proof Visits</h2>
           <blockquote>
-            <p>I started this because buying something you can't see is a gamble. I live here, for now I go myself, and my name is on every proof page.</p>
+            <p>Buying something you can't see is a gamble. I live here, I go myself for now, and my name is on every proof page.</p>
           </blockquote>
+          <cite>RJ, founder<span>Murrieta, California</span></cite>
         </div>
       </div>
     </section>
 
-    <section id="pricing">
-      <div class="wrap">
-        <h2>Pricing</h2>
-        <div class="price-card">
-          <div class="price-layout">
-            <div>
-              <p class="launch-tag">Inland Empire launch price</p>
-              <p class="price">$49 <span>per visit</span></p>
-            </div>
-            <div>
-              <h3>$49 Proof Visit</h3>
-              <ul class="includes">
-                <li>One visit in the core area</li>
-                <li>On-site photos and a short video</li>
-                <li>Your checklist</li>
-                <li>The proof page and visit record (PDF)</li>
-              </ul>
-              <p>The $49 launch price is for this test. It may change later.</p>
-              <!-- EMAIL FALLBACK: until the $49 Stripe link is ready, this button opens a "Proof Visit request" email to hello@techbantu.us.
-                   To switch back to Stripe, replace the mailto href below with the real $49 Stripe Payment Link (placeholder: #STRIPE_LINK_49). -->
-              <p><a class="btn" href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Request a $49 Proof Visit</a></p>
-              <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="area">
-          <picture class="area-photo">
-            <source type="image/webp" srcset="assets/hills-640.webp 640w, assets/hills-1280.webp 1280w" sizes="(min-width: 1080px) 1040px, calc(100vw - 2.5rem)">
-            <img src="assets/hills-1280.jpg" srcset="assets/hills-640.jpg 640w, assets/hills-1280.jpg 1280w" sizes="(min-width: 1080px) 1040px, calc(100vw - 2.5rem)" alt="" width="1280" height="720" loading="lazy" decoding="async">
-          </picture>
-          <div class="area-scrim" aria-hidden="true"></div>
-          <div class="area-copy">
-          <h3>Service area</h3>
-          <p>Core area for the $49 launch price:</p>
-          <ul class="chips" role="list">
-            <li>Murrieta</li>
-            <li>Temecula</li>
-            <li>Menifee</li>
-            <li>Wildomar</li>
-            <li>Lake Elsinore</li>
-            <li>Canyon Lake</li>
-            <li>French Valley</li>
-            <li>Winchester</li>
+    <section id="book" class="book" aria-labelledby="book-title">
+      <div class="wrap book-grid">
+        <div>
+          <h2 id="book-title">Request a visit</h2>
+          <p class="intro">Sending this doesn't charge you or book anything yet. We reply to confirm the time with you and the seller, then send a way to pay.</p>
+          <ul class="ready-list" role="list">
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tell the seller someone is coming to take photos and video.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Pick a public or well-lit meet point if you can.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14.5 16 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Don't send ID numbers, card numbers, or passwords.</span></li>
           </ul>
-          <p>Riverside and Corona by request. Moreno Valley, Perris, and Hemet are often possible. Ask first. We confirm the time before we go. Any extra travel charge is confirmed in writing before you pay.</p>
-          </div>
         </div>
-
-        <div class="form-card" id="book">
-          <h3 id="book-title">What we’ll need to book</h3>
-          <p class="form-note">Have these ready when you request a visit. You can fill them in below or email them to <a href="mailto:hello@techbantu.us">hello@techbantu.us</a>. Do not send ID numbers, card numbers, or anything sensitive.</p>
+        <div class="form-card">
           <!-- EMAIL FALLBACK: the booking form opens the visitor's email app with a "Proof Visit request" to hello@techbantu.us.
                With JavaScript, the inline script at the end of <body> builds the mailto from the fields (data-mailto-to holds the address).
-               Without JavaScript, the form falls back to action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain"
-               (subject only in the action, so the posted fields become the email body), and the plain mailto link
-               beside the submit button always works.
-               To switch back to Stripe: set this form to action="<real $49 Stripe Payment Link>" method="get", remove enctype,
-               delete the inline script at the end of <body>, and restore the submit label to "Continue to $49 payment"
-               (placeholder: #STRIPE_LINK_49). -->
+               Without JavaScript, the form falls back to action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain",
+               and the plain mailto link beside the submit button always works.
+               To switch to Stripe: set this form to action="<real $49 Stripe Payment Link>" method="get", remove enctype,
+               delete the inline mailto script at the end of <body> (placeholder: #STRIPE_LINK_49). -->
           <form action="mailto:hello@techbantu.us?subject=Proof%20Visit%20request" method="post" enctype="text/plain" data-mailto-to="hello@techbantu.us" data-mailto-subject="Proof Visit request" aria-labelledby="book-title">
             <div class="fields">
               <div>
-                <label for="item">Item</label>
-                <input id="item" name="item" type="text">
+                <label for="item">What is it?</label>
+                <input id="item" name="item" type="text" placeholder="2017 Honda Civic, e-bike, 2-bed rental">
               </div>
               <div>
-                <label for="listing">Listing URL</label>
-                <input id="listing" name="listing" type="url">
+                <label for="listing">Listing link</label>
+                <input id="listing" name="listing" type="url" inputmode="url" placeholder="https://">
               </div>
               <div class="span-2">
-                <label for="meet">Address or meet point</label>
+                <label for="meet">Meet point <span class="hint">(city or address)</span></label>
                 <input id="meet" name="meet" type="text">
               </div>
               <div>
-                <label for="seller">Seller contact</label>
+                <label for="seller">Seller's name and how to reach them</label>
                 <input id="seller" name="seller" type="text">
               </div>
               <div>
-                <label for="when">Preferred date and time (Pacific)</label>
+                <label for="when">Best days and times <span class="hint">(Pacific)</span></label>
                 <input id="when" name="when" type="text">
               </div>
               <div>
                 <label for="email">Your email</label>
-                <input id="email" name="email" type="email" autocomplete="email">
+                <input id="email" name="email" type="email" autocomplete="email" required>
               </div>
               <div>
-                <label for="phone">Your phone</label>
+                <label for="phone">Your phone <span class="hint">(optional)</span></label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel">
               </div>
               <div class="span-2">
-                <label for="check">What to check</label>
-                <textarea id="check" name="check"></textarea>
+                <label for="check">What should we film or ask?</label>
+                <textarea id="check" name="check" placeholder="Start it cold. Show the tire tread. Ask why they're selling."></textarea>
+              </div>
+              <div class="span-2">
+                <label class="consent" for="agree">
+                  <input id="agree" name="agree" type="checkbox" value="yes" required>
+                  <span>I've told the seller, or will tell them, that a visit with photos and video is coming. I agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a>, acknowledge the <a href="privacy.html">Privacy Policy</a>, and understand this is a documentation visit, not an inspection.</span>
+                </label>
               </div>
             </div>
-            <p class="form-note">Sending a request does not book the visit by itself. We will confirm the time with you and the seller before we go. The launch price is $49 per visit.</p>
-            <p class="form-note agree">By requesting a visit you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
-            <p><button class="btn" type="submit">Request a visit</button> <a href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AItem%20location%3A%0APreferred%20time%20window%3A%0A">Or email hello@techbantu.us to request a visit</a></p>
+            <div class="form-actions">
+              <button class="btn" type="submit">Send my request</button>
+              <a href="mailto:hello@techbantu.us?subject=Proof%20Visit%20request&amp;body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2449%20Proof%20Visit.%0A%0AListing%20link%3A%0AMeet%20point%3A%0ABest%20times%3A%0A">Or email hello@techbantu.us</a>
+            </div>
           </form>
-        </div>
-
-        <div class="alt-offer">
-          <p><strong>For landlords:</strong> $29 AI disclosure page. A simple public page that can hold your original, unedited photos and a short note that other images were edited. This does not make your listing legally compliant and is not legal advice.</p>
-          <p><!-- EMAIL FALLBACK: until the $29 Stripe link is ready, this button opens a "$29 AI disclosure page request" email to hello@techbantu.us.
-               To switch back to Stripe, replace the mailto href below with the real $29 Stripe Payment Link (placeholder: #STRIPE_LINK_29). -->
-          <a class="btn btn-secondary" href="mailto:hello@techbantu.us?subject=%2429%20AI%20disclosure%20page%20request&body=Hi%20RJ%2C%0A%0AI%27d%20like%20to%20request%20a%20%2429%20AI%20disclosure%20page%20for%20landlords.%0A%0AListing%20link%3A%0AItem%20location%3A%0A">Get a $29 disclosure page</a></p>
-          <p class="form-note agree">By requesting the $29 disclosure page you agree to the <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</p>
         </div>
       </div>
     </section>
 
-    <section id="faq">
-      <div class="wrap">
-        <h2>FAQ</h2>
+    <section id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div>
+          <h2 id="faq-title">Questions people ask</h2>
+          <p class="intro">Anything else, email <a href="mailto:hello@techbantu.us">hello@techbantu.us</a>.</p>
+        </div>
         <div class="faq">
           <details>
-            <summary>What do you check?</summary>
-            <p>We document what we can see, hear, or what the seller is willing to show. A visit can include photos at the meet point, a short video, and your checklist — for example that the item was at the address; that the VIN, odometer, sides, and interior were photographed; that a cold start was filmed; that dashboard warning lights were noted; and that the seller’s answers to your questions were recorded. You also get the name of the person who went, the date and time, the location recorded at the meet point, a public link and QR code, and a visit record (PDF). It is a record of the visit, not a license, appraisal, or guarantee.</p>
-            <p>The sample proof page is an example for illustration. Where a checklist item says the seller showed an ID or a title, it is a note of what the seller chose to show the checker. We don't verify that an ID or title is authentic, valid, or free of liens, and we don't confirm identity, ownership, or title status. We don't ask you to send ID copies. If an ID appears in a photo, email us and we will remove or blur it.</p>
-          </details>
-          <details>
-            <summary>What don’t you check?</summary>
-            <p>We are not mechanics, home inspectors, appraisers, or a licensed inspection service. We do not drive, test drive, or ride in the vehicle. We do not confirm ownership, title, liens, or identity. We do not give a value, a safety rating, or a pass/fail result. We write down what we saw and heard at the visit.</p>
-            <p>We also do not check mechanical condition, accident history, or legal title status. We document what we see. We do not diagnose, appraise, or guarantee the item.</p>
-          </details>
-          <details>
-            <summary>What’s your refund policy?</summary>
-            <p>If we cancel, or if the visit does not happen because the seller refuses to meet, cancels, or does not show, you get a full refund or a free reschedule, your choice. If we complete the visit and deliver the proof page, the $49 is for that work, whatever we found. We do not refund because you decided not to buy or did not like what the seller showed. We will not argue our way onto a property or into a vehicle. Full details: <a href="refund.html">Refund Policy</a>.</p>
-          </details>
-          <details>
-            <summary>How fast do I get the proof page?</summary>
-            <p>Usually within 24 hours after the visit ends, often the same day. Booking itself depends on when the seller can meet, often within one to two days in the core area.</p>
-          </details>
-          <details>
-            <summary>Are you a mechanic?</summary>
-            <p>No — this is a documentation visit. Bring a mechanic for mechanical inspection.</p>
-          </details>
-          <details>
-            <summary>Where do you go?</summary>
-            <p>The launch area is the southwest Inland Empire: Murrieta, Temecula, Menifee, Wildomar, Lake Elsinore, Canyon Lake, French Valley, and Winchester. Riverside, Corona, Moreno Valley, Perris, and Hemet are by request. If your meet point is farther, email us before you pay.</p>
+            <summary>Is this an inspection?</summary>
+            <p>No. It's a documentation visit. We record what can be seen, heard, or shown. We are not mechanics, home inspectors, appraisers, or a licensed inspection service, and we don't give a value, safety rating, or pass/fail result. For mechanical condition, bring a mechanic or book a pre-purchase inspection.</p>
           </details>
           <details>
             <summary>What can you look at?</summary>
-            <p>Cars, e-bikes, furniture, appliances, equipment, storage units, and rental walk-throughs are all fine if the seller or host agrees to meet. Tell us what you want checked. We only cover what we can see or what the seller is willing to show. We do not pick locks, move heavy items, or take things apart.</p>
+            <p>Cars, e-bikes, furniture, appliances, equipment, storage units, and rental walk-throughs, as long as the seller or host agrees to meet. We don't drive or ride vehicles, pick locks, move heavy items, take things apart, or go anywhere we're not invited.</p>
+          </details>
+          <details>
+            <summary>Is the seller okay with being filmed?</summary>
+            <p>We ask, on camera, at the start of every visit. Please tell the seller ahead of time that someone is coming to take photos and video. If they say no to audio, we film without it. If they refuse to be documented at all, the visit ends and you get a full refund or a free reschedule.</p>
+          </details>
+          <details>
+            <summary>What if the seller lies to you?</summary>
+            <p>We record the seller's answers as they said them. We can't tell you whether they're true, and we don't verify IDs, titles, ownership, or liens. What we can show you is that the item was there, what it looked like, and what was said.</p>
+          </details>
+          <details>
+            <summary>How do the file fingerprints work?</summary>
+            <p>A fingerprint (a SHA-256 hash) is a short code calculated from a file's exact contents. We list one for each original file on the proof page. If anyone changes even one pixel, the code changes. Anyone can check a file with free tools on their own computer.</p>
+          </details>
+          <details>
+            <summary>What's your refund policy?</summary>
+            <p>If we cancel, or the seller cancels, refuses to meet, or doesn't show, you get a full refund or a free reschedule, your choice. If we complete the visit and deliver the proof page, the $49 covers that work, whatever we found, including if you decide not to buy. Full details in the <a href="refund.html">Refund Policy</a>.</p>
+          </details>
+          <details>
+            <summary>How fast do I get the proof page?</summary>
+            <p>Usually within 24 hours after the visit, often the same day. Booking depends on when the seller can meet, often within one to two days in the core area.</p>
           </details>
           <details>
             <summary>Who usually pays?</summary>
-            <p>Either side can book. Remote buyers often pay so they can see the item before they send money. Sellers sometimes pay so they can put the proof link in the listing.</p>
+            <p>Either side. Remote buyers book to see the item before they send money. Sellers book to put the proof link in their listing. The proof page says who ordered the visit.</p>
+          </details>
+          <details>
+            <summary>Should I send you the money for the item?</summary>
+            <p>Never. We are not an escrow service and never hold money for a purchase, rental, or deposit. If anyone claiming to be Proof Visits asks you to send payment for an item, it isn't us. Email <a href="mailto:hello@techbantu.us">hello@techbantu.us</a> to check.</p>
           </details>
           <details>
             <summary>Is the proof page public?</summary>
-            <p>You get a link and a QR code you can share. Anyone with the link can open the page. Ask us if you want the map pin kept general. Do not put personal phone numbers or full addresses on a page you plan to share widely — we will help you keep the public page limited to what is needed.</p>
+            <p>It's an unlisted link with a QR code. Anyone you share it with can open it. We aim to blur license plates, ID numbers, and faces where practical, show only part of a VIN publicly, and can keep the map pin general. Pages and media are deleted 90 days after the visit unless you ask us to keep them.</p>
           </details>
         </div>
       </div>
@@ -1300,23 +725,31 @@
 
   <footer>
     <div class="wrap">
-      <div class="footer-limit">
-        <p><strong>We document what we see. We do not diagnose, appraise, or guarantee the item.</strong></p>
-      </div>
+      <p class="foot-line">We record what we see. We don't inspect, appraise, or guarantee the item.</p>
       <div class="legal">
         <h2>Please read</h2>
         <!-- HAVE A LAWYER REVIEW THIS DISCLAIMER BEFORE PUBLISHING -->
-        <p><strong>Proof Visits documents what a named person saw and heard at a scheduled visit.</strong> It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title or ownership check, or a warranty of condition, safety, or value. The proof page and visit record are a record of that visit, not a certification by a government or professional board. You are responsible for your own purchase, rental, or deposit decision. We are not a law firm, and nothing on this site is legal advice. Our responsibility for any visit is limited as stated in the <a href="terms.html">Terms of Service</a>.</p>
+        <p>Proof Visits is a service of TechBantu IT Solutions LLC. A Proof Visit documents what a named person saw and heard at a scheduled visit. It is not a licensed inspection, a mechanical or structural diagnosis, an appraisal, a title, lien, or ownership check, an escrow service, or a warranty of condition, safety, or value. A proof page shows the item only as it was at the time of the visit. Seller statements are recorded as said and are not verified. You are responsible for your own purchase, rental, or deposit decision. Proof pages are made for the person who ordered the visit, and others should not rely on them. Nothing on this site is legal advice. Our responsibility for any visit is limited as stated in the <a href="terms.html">Terms of Service</a>.</p>
       </div>
-      <p class="foot-meta">Proof Visits · Based in Murrieta, serving the Inland Empire · <a href="mailto:hello@techbantu.us">hello@techbantu.us</a></p>
-      <p class="foot-meta"><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund Policy</a></p>
-      <p class="foot-meta">© 2026 Proof Visits. This site is a test offer. Prices are launch prices.</p>
-      <p class="foot-meta">Images on this page are AI-generated illustrations, not photos from real visits.</p>
+      <p class="foot-meta">Proof Visits, a service of TechBantu IT Solutions LLC, Murrieta, California. <a href="mailto:hello@techbantu.us">hello@techbantu.us</a></p>
+      <p class="foot-meta foot-links"><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="refund.html">Refund Policy</a></p>
+      <p class="foot-meta">© 2026 TechBantu IT Solutions LLC. Launch prices for a test offer. Images on this site are AI-generated illustrations, not photos from real visits.</p>
     </div>
   </footer>
+
   <script>
+    /* Live Pacific clock in the hero viewfinder. Decorative only. */
+    (function () {
+      var el = document.getElementById('hud-time');
+      if (!el || !window.Intl) return;
+      var fmt = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', second: '2-digit' });
+      function tick() { el.textContent = fmt.format(new Date()) + ' PT'; }
+      tick();
+      setInterval(tick, 1000);
+    })();
+
     /* EMAIL FALLBACK for the booking form: builds a mailto: URL to hello@techbantu.us with the form fields in the body.
-       Remove this script when the form is switched back to the $49 Stripe Payment Link. */
+       Remove this script when the form is switched to the $49 Stripe Payment Link. */
     (function () {
       var form = document.querySelector('form[data-mailto-to]');
       if (!form) return;
@@ -1326,10 +759,13 @@
         var lines = [];
         Array.prototype.forEach.call(form.elements, function (el) {
           if (!el.name || el.disabled) return;
-          if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
           if (el.tagName === 'BUTTON' || el.type === 'submit') return;
+          if (el.type === 'checkbox') {
+            if (el.name === 'agree') lines.push('Agreed to Terms and Refund Policy, and seller will be told about recording: ' + (el.checked ? 'yes' : 'no'));
+            return;
+          }
           var label = form.querySelector('label[for="' + el.id + '"]');
-          var name = label ? label.textContent.trim() : el.name;
+          var name = label ? label.textContent.replace(/\s+/g, ' ').trim() : el.name;
           lines.push(name + ': ' + String(el.value || '').trim());
         });
         var body = "Hi RJ,\n\nI'd like to request a $49 Proof Visit.\n\n" + lines.join('\n');
